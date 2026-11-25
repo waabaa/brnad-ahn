@@ -435,7 +435,9 @@ const indexNav = (current = "", prefix = P) => `<nav class="index-nav" aria-labe
   const durl = `${ORIGIN}/pages/directory.html`;
   const dsections = industryGroups.filter(([, g]) => g.directory.length).map(([slug, g]) => `<section class="group"><h2><a href="${P}category/${slug}.html">${esc(g.label)}</a> <small>${g.directory.length}개</small></h2>${nameList([...g.directory].sort(byName))}</section>`).join("");
   const dbody = `${hubHead("원어 표기 브랜드", `원어 표기 브랜드 <span class="en count">${Number(DIRECTORY.length).toLocaleString("en-US")}</span>`, esc("국내에서 통용되는 한글 표기가 확인되지 않아 원어로만 싣는 브랜드입니다. 산업별로 모았습니다."), crumbsHub("원어 표기 브랜드"))}<div class="wrap">${dsections}</div>`;
-  writeIfChanged(path.join(ROOT, "pages", "directory.html"), page({ title: `원어 표기 브랜드 ${DIRECTORY.length}개 | 브랜드 아틀라스`, desc: "한글 표기가 확인되지 않아 원어로만 싣는 브랜드를 산업별로 모았습니다.", canonical: durl, bodyHtml: dbody, active: "ganada", robots: "noindex,follow" }));
+  const dtitle = `원어 표기 브랜드 ${DIRECTORY.length}개 | 브랜드 아틀라스`;
+  const ddesc = "한글 표기가 확인되지 않아 원어로만 싣는 브랜드를 산업별로 모았습니다.";
+  writeIfChanged(path.join(ROOT, "pages", "directory.html"), page({ title: dtitle, desc: ddesc, canonical: durl, bodyHtml: dbody, active: "ganada", robots: "noindex,follow", jsonLd: collectionJsonLd({ name: dtitle, description: ddesc, url: durl, crumbs: [{ name: "브랜드 사전", url: `${ORIGIN}/` }, { name: "전체 브랜드", url: `${ORIGIN}/pages/brands.html` }, { name: "원어 표기 브랜드", url: durl }] }) }));
   console.log(`pages/brands.html: ${listedTotal} / pages/directory.html: ${DIRECTORY.length}`);
 }
 
