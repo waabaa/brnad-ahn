@@ -1,0 +1,79 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q193196",
+ "demand": {
+  "why": "국외",
+  "naver": 0.001,
+  "koViews": 966,
+  "enViews": 91501,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/university-college-london-wd.png",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "university-college-london",
+  "urlSlug": "university-college-london",
+  "name": "유니버시티 칼리지 런던",
+  "nameKo": "유니버시티 칼리지 런던",
+  "nameEn": "University College London",
+  "definition": "유니버시티 칼리지 런던(University College London)은 1826년 영국 런던에 설립된 연구 중심의 공립 종합대학교이다. UCL이라고도 부르며 런던 대학교를 구성하는 대학 가운데 하나이다.",
+  "summary": "유니버시티 칼리지 런던(University College London)은 1826년 영국 런던에 설립된 연구 중심의 공립 종합대학교이다. UCL이라고도 부르며 런던 대학교를 구성하는 대학 가운데 하나이다.",
+  "industry": "브랜드·비즈니스",
+  "domainSlug": "brand-business",
+  "tier": "C_source_backed",
+  "rating": 4.65,
+  "image": "",
+  "logo": "",
+  "insight": "계급, 종교, 성별, 인종에 관계없이 학생을 받은 영국 최초의 민간대학이다. 런던 대학교 소속 대학 중 가장 먼저 설립되었고 규모가 가장 크다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "UCL은 계급, 종교, 성별, 인종에 관계없이 학문을 가르친 영국 최초의 대학으로 알려져 있다. 약 150여 개국에서 온 학생과 교직원으로 구성되며, 모토는 '런던의 글로벌 대학교'이다. 런던 대학교를 구성하는 대학들 가운데 가장 먼저 설립되었고 규모도 가장 크다. 주 캠퍼스는 영국도서관과 영국박물관 인근의 블룸즈버리에 있다. 지금까지 35명의 노벨상 수상자와 3명의 필즈상 수상자를 배출했다. 런던 대학교에 소속되어 있으나 졸업장은 독립적으로 발급한다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "1826년 제러미 벤담의 영향을 받은 제임스 밀 등 공리주의자들이 영국 최초의 민간대학으로 설립했다. 당시 옥스퍼드와 케임브리지가 국교도 중심이었던 것과 달리 인종과 종교에 상관없이 누구나 입학을 허가했다. 개교 당시 이름은 London University였으나, 1836년 University of London이 구성되면서 University College London으로 이름을 바꿨다. 1878년부터 영국에서 처음으로 여성에게도 학위를 수여했다. 1999년까지 16개 기관을 합병하며 성장했고, 2002년 임페리얼 칼리지 런던과의 통합 논의는 교수진, 학생, 동문의 반대로 무산되었다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "부속기관으로 도서관, 페트리 이집트고고학박물관, 그랜트동물비교학박물관, UCL의학병원, 암연구소, 이종문화학연구소, 나노테크연구센터 등을 둔다. 지질학컬렉션, 아트컬렉션, 고고학수집연구소, 민족지학컬렉션, 골턴컬렉션, 사이언스컬렉션도 운영한다. 강력한 기초학문을 토대로 학제간 연구를 활성화했다. 2005년에는 유럽 최대 규모의 대학병원인 UCLH(UCL Hospital)를 완공했고, 2007년에는 Nano-tech 연구센터를 설립했다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "UCL은 런던 대학교에 소속되어 있으며 2005년부터 자체 졸업장을 발급한다. 2024년에는 졸업 동문 기준으로 노벨 화학상의 Demis Hassabis와 노벨 물리학상의 Geoffrey Hinton 등 2명의 노벨상 수상자를 배출했다. 약 150여 개국 출신의 학생과 교직원으로 구성되며, 21세기에도 인본주의와 자유주의 전통을 이어 간다는 평가를 받는다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "계급, 종교, 성별, 인종에 관계없이 학생을 받은 영국 최초의 민간대학이다. 런던 대학교 소속 대학 중 가장 먼저 설립되었고 규모가 가장 크다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "https://www.ucl.ac.uk",
+  "entityLinks": {
+   "wikidata": "Q193196",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q193196",
+    "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%8B%88%EB%B2%84%EC%8B%9C%ED%8B%B0_%EC%B9%BC%EB%A6%AC%EC%A7%80_%EB%9F%B0%EB%8D%98",
+    "https://en.wikipedia.org/wiki/University_College_London"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q193196",
+   "country": "영국",
+   "inception": "1826",
+   "headquarters": "UCL Main Building",
+   "founders": [
+    "Henry Brougham, 1st Baron Brougham and Vaux"
+   ],
+   "parent": "런던 대학교",
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「유니버시티 칼리지 런던」 요약과 위키데이터 Q193196 팩트를 근거로 편집"
+ },
+ "reviewedAt": null
+}

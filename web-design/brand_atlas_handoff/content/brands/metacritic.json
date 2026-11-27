@@ -1,0 +1,86 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q150248",
+ "demand": {
+  "why": "국외",
+  "naver": 0.019,
+  "koViews": 316,
+  "enViews": 101745,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/metacritic-wd.png",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "metacritic",
+  "urlSlug": "metacritic",
+  "name": "메타크리틱",
+  "nameKo": "메타크리틱",
+  "nameEn": "Metacritic",
+  "definition": "메타크리틱(Metacritic)은 음반, 게임, 영화, TV 프로그램과 DVD의 리뷰를 수집해 점수를 종합하는 웹사이트이다. 비디오 게임 산업에서 으뜸가는 온라인 리뷰 애그리게이터로 꼽힌다.",
+  "summary": "메타크리틱(Metacritic)은 음반, 게임, 영화, TV 프로그램과 DVD의 리뷰를 수집해 점수를 종합하는 웹사이트이다. 비디오 게임 산업에서 으뜸가는 온라인 리뷰 애그리게이터로 꼽힌다.",
+  "industry": "미디어·엔터테인먼트",
+  "domainSlug": "media-entertainment",
+  "tier": "C_source_backed",
+  "rating": 4.483333333333333,
+  "image": "",
+  "logo": "",
+  "insight": "다양한 매체의 리뷰 점수를 평론가의 명성 등에 따라 가중해 평균을 내고 색으로 표시하는 리뷰 애그리게이터이며, 비디오 게임 분야에서 특히 으뜸으로 꼽힌다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "메타크리틱은 2001년 1월에 설립된 리뷰 수집 웹사이트로, 음반, 게임, 영화, TV 프로그램과 DVD의 리뷰를 모은다. 각 작품의 리뷰에서 나온 숫자 점수를 모아 합계를 내고 가중 산술 평균을 계산한다. 평론가들의 추천 강도는 녹색, 노란색, 빨간색으로 표현하며, 각 리뷰의 발췌 내용에는 원본으로 연결되는 하이퍼링크가 달려 있다. 비디오 게임 산업에서는 온라인 리뷰 애그리게이터 사이트 중 으뜸으로 꼽히며, 웹비 어워드를 두 번 수상했다. 한편 평가 시스템, 등급이 없는 리뷰에 대한 점수 할당, 점수에 영향을 미치려는 제3자의 시도, 사용자 리뷰에 대한 직원 감독 부족 등은 비판을 받고 있다. 예전에는 책의 점수도 구했다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "메타크리틱은 제이슨 디에츠와 마크 도일, 줄리 도일이 1999년에 만들기 시작해 2001년 1월에 설립한 사이트이다. 창립자는 마크 도일과 그의 남매인 줄리 도일 로버츠, 그리고 서던캘리포니아 대학교 로스쿨 학우였던 제이슨 디에츠였다. 당시 로튼 토마토는 이미 영화 리뷰를 수집하는 일을 하고 있었으나, 도일과 로버츠, 디에츠는 더 넓은 범위의 매체를 다룰 수 있는 기회를 보았다. 2005년에 메타크리틱을 CNET에 판매했고, 이후 CNET와 메타크리틱은 CBS 코퍼레이션에 인수되었다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "메타크리틱의 서비스는 음반, 게임, 영화, TV 프로그램, DVD의 리뷰를 수집해 점수로 보여주는 것이다. 각 작품은 리뷰에서 나온 숫자 점수를 모아 합계와 가중 산술 평균으로 나타낸다. 각 리뷰의 점수는 수학적으로 또는 리뷰의 질에 따라 주관적으로 결정하는 비율로 변환하며, 평균을 내기 전에 평론가의 명성, 지위, 평론량에 따라 가중치를 부여한다. 평론가들의 추천 강도는 녹색, 노란색, 빨간색으로 요약되고, 리뷰 발췌문의 하이퍼링크를 통해 원본을 볼 수 있다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "메타크리틱은 CNET에 판매된 뒤 CNET와 함께 CBS 코퍼레이션에 인수되었다. 비디오 게임 산업에서는 온라인 리뷰 애그리게이터 사이트 중 으뜸으로 꼽힌다. 리뷰 애그리게이터 웹사이트로서의 우수성을 인정받아 웹비 어워드를 두 번 수상했으나, 평가 시스템과 사용자 리뷰에 대한 직원 감독 부족 등의 비판도 받고 있다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "다양한 매체의 리뷰 점수를 평론가의 명성 등에 따라 가중해 평균을 내고 색으로 표시하는 리뷰 애그리게이터이며, 비디오 게임 분야에서 특히 으뜸으로 꼽힌다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "https://www.metacritic.com/",
+  "entityLinks": {
+   "wikidata": "Q150248",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q150248",
+    "https://ko.wikipedia.org/wiki/%EB%A9%94%ED%83%80%ED%81%AC%EB%A6%AC%ED%8B%B1",
+    "https://en.wikipedia.org/wiki/Metacritic"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q150248",
+   "country": null,
+   "inception": "2001",
+   "headquarters": null,
+   "founders": [],
+   "parent": null,
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「메타크리틱」 요약과 위키데이터 Q150248 팩트를 근거로 편집",
+  "founded": {
+   "date": "2001-01",
+   "precision": "month",
+   "sources": [
+    "wikidata",
+    "text"
+   ],
+   "checkedAt": "2026-11-22"
+  }
+ },
+ "reviewedAt": null
+}

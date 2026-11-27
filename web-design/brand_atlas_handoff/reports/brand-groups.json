@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-17",
+ "generatedAt": "2026-11-25",
  "counts": {
   "samsung-group": 17,
   "lvmh": 16,
@@ -62,11 +62,13 @@
   "hyosung": 2,
   "tko-group-holdings": 2,
   "yg-entertainment": 2,
+  "korea-electric-power-corporation": 2,
   "hd-hyundai-heavy": 2,
   "alibaba-group": 2,
   "nike": 2,
   "amazon": 2,
   "toyota": 2,
+  "sm-entertainment": 2,
   "berkshire-hathaway": 2,
   "duvel-moortgat-brewery": 2,
   "pvh-corp": 2,
@@ -1184,6 +1186,16 @@
     "basis": "wikidata P749 Q21057587 → Q50595 (현재 값, 종료·deprecated 제외)"
    }
   ],
+  "korea-electric-power-corporation": [
+   {
+    "slug": "korea-hydro-nuclear-power",
+    "basis": "wikidata P749 Q6431646 → Q486737 (현재 값, 종료·deprecated 제외)"
+   },
+   {
+    "slug": "kepco-engineering-construction-company",
+    "basis": "wikidata P749 Q6328582 → Q486737 (현재 값, 종료·deprecated 제외)"
+   }
+  ],
   "hyundai": [
    {
     "slug": "ioniq",
@@ -1408,6 +1420,16 @@
    {
     "slug": "tinkoff-brewery",
     "basis": "wikidata P749 Q3529196 → Q128738 (현재 값, 종료·deprecated 제외)"
+   }
+  ],
+  "sm-entertainment": [
+   {
+    "slug": "sm-culture-contents",
+    "basis": "wikidata P749 Q12580769 → Q483938 (현재 값, 종료·deprecated 제외)"
+   },
+   {
+    "slug": "esteem-group",
+    "basis": "wikidata P749 Q15728212 → Q483938 (현재 값, 종료·deprecated 제외)"
    }
   ],
   "berkshire-hathaway": [

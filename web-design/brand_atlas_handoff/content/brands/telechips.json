@@ -1,0 +1,83 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q3517277",
+ "demand": {
+  "why": "국내",
+  "naver": 0.061,
+  "koViews": 462,
+  "enViews": 948,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/telechips-wd.jpg",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "telechips",
+  "urlSlug": "telechips",
+  "name": "텔레칩스",
+  "nameKo": "텔레칩스",
+  "nameEn": "Telechips",
+  "definition": "텔레칩스(Telechips)는 집적 회로를 설계하는 대한민국의 팹리스 제조 기업이다. 1999년에 설립되었으며 지능형 자동차 콕핏 시스템과 스마트 STB/OTT용 시스템 온 칩을 판매한다.",
+  "summary": "텔레칩스(Telechips)는 집적 회로를 설계하는 대한민국의 팹리스 제조 기업이다. 1999년에 설립되었으며 지능형 자동차 콕핏 시스템과 스마트 STB/OTT용 시스템 온 칩을 판매한다.",
+  "industry": "기술·전자",
+  "domainSlug": "technology-electronics",
+  "tier": "C_source_backed",
+  "rating": 3.5833333333333335,
+  "image": "",
+  "logo": "",
+  "insight": "ARM 아키텍처 기반 시스템 온 칩을 설계하는 팹리스로, 지능형 자동차 콕핏 시스템과 스마트 STB/OTT용 제품을 판매하는 점이 특징이다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "텔레칩스는 집적 회로를 설계하는 팹리스 제조 기업이며, 1999년에 설립된 대한민국 기업이다. 지능형 자동차 콕핏 시스템과 스마트 STB/OTT에 사용되는 시스템 온 칩 제품을 판매한다. 이들 제품은 ARM 아키텍처를 기반으로 하며 안드로이드, 윈도우 임베디드 컴팩트, Nucleus RTOS, AUTOSAR, FreeRTOS, QNX, Green Hills, Free OSEK, 리눅스를 지원한다. 일본(도쿄), 중국(심천, 상하이, 대련), 미국(어바인, 디트로이트), 독일(뮌헨) 및 싱가포르에 지역 사무소를 두고 있다. 2023년에는 Dolphin5 SoC와 N-Dolphin SoC를 공개했다. Dolphin5는 인카 엔터테인먼트 시스템과 ADAS에 쓸 수 있고, N-Dolphin은 영상 처리와 같은 AI 알고리즘을 겨냥한다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "텔레칩스는 지능형 자동차 콕핏 시스템과 스마트 STB/OTT에 사용되는 시스템 온 칩 제품을 판매한다. 애플리케이션 프로세서로는 TCC803x(Dolphin+), TCC899x(Lion), TCC802x(Dolphin), TCC898x(Alligator), TCC897x, TCC893x, TCC892x, TCC880x, TCC890x, TCC8010, TCC800x-i가 있다. 이 가운데 TCC803x는 ARM Cortex-A53 쿼드, Cortex-A7 쿼드, Cortex-R5를 탑재한다. 컴패니언 및 통신 IC로는 T-DMB/DAB용 TCC3171과 TCC3170, ISDB-T용 TCC3530, 블루투스 모듈 TCM3910과 TCM3902, 오디오 DSP TCC7604, PMIC TCC5027과 TCC5028, 비디오 디코더 AD55 등이 있다. 2023년에 공개된 Dolphin5 SoC는 인카 엔터테인먼트 시스템과 ADAS에 사용될 수 있다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "일본(도쿄), 중국(심천, 상하이, 대련), 미국(어바인, 디트로이트), 독일(뮌헨) 및 싱가포르에 지역 사무소를 두고 있다. 제품군에는 지능형 자동차 콕핏 시스템과 스마트 STB/OTT용 시스템 온 칩이 있다. 2023년에는 Dolphin5 SoC와 N-Dolphin SoC를 동시에 공개했다. Dolphin5는 인카 엔터테인먼트 시스템과 ADAS에 쓸 수 있고, N-Dolphin은 영상 처리와 같은 AI 알고리즘을 겨냥한다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "ARM 아키텍처 기반 시스템 온 칩을 설계하는 팹리스로, 지능형 자동차 콕핏 시스템과 스마트 STB/OTT용 제품을 판매하는 점이 특징이다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "http://www.telechips.com",
+  "entityLinks": {
+   "wikidata": "Q3517277",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q3517277",
+    "https://ko.wikipedia.org/wiki/%ED%85%94%EB%A0%88%EC%B9%A9%EC%8A%A4",
+    "https://en.wikipedia.org/wiki/Telechips"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q3517277",
+   "country": "대한민국",
+   "inception": "1999",
+   "headquarters": "서울특별시",
+   "founders": [],
+   "parent": null,
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「텔레칩스」 요약과 위키데이터 Q3517277 팩트를 근거로 편집",
+  "founded": {
+   "date": "1999-10-29",
+   "precision": "day",
+   "sources": [
+    "wikidata",
+    "kowiki",
+    "enwiki"
+   ],
+   "checkedAt": "2026-11-22"
+  }
+ },
+ "reviewedAt": null
+}

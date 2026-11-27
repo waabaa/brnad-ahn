@@ -1,0 +1,73 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q223763",
+ "demand": {
+  "why": "국외",
+  "naver": 0,
+  "koViews": 49,
+  "enViews": 41587,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/south-african-airways-wd.png",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "south-african-airways",
+  "urlSlug": "south-african-airways",
+  "name": "남아프리카 항공",
+  "nameKo": "남아프리카 항공",
+  "nameEn": "South African Airways",
+  "definition": "남아프리카 항공(South African Airways)은 남아프리카 공화국의 항공사이자 스타얼라이언스의 가맹사이다. 허브 공항은 O. R. 탐보 국제공항, 케이프타운 국제공항, 킹 샤카 국제공항이다.",
+  "summary": "남아프리카 항공(South African Airways)은 남아프리카 공화국의 항공사이자 스타얼라이언스의 가맹사이다. 허브 공항은 O. R. 탐보 국제공항, 케이프타운 국제공항, 킹 샤카 국제공항이다.",
+  "industry": "모빌리티",
+  "domainSlug": "mobility",
+  "tier": "C_source_backed",
+  "rating": 4.433333333333334,
+  "image": "",
+  "logo": "",
+  "insight": "1934년 남아프리카 공화국 정부가 지분을 매입해 현재 사명이 된 스타얼라이언스 가맹 항공사로, 2019년 12월 파산보호를 신청했다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "남아프리카 공화국의 항공사이며 1934년 정부가 지분을 매입한 뒤 현재의 사명을 쓰고 있다. 허브 공항으로 O. R. 탐보 국제공항, 케이프타운 국제공항, 킹 샤카 국제공항을 두고 있다. 세계적인 항공 동맹인 스타얼라이언스에 2006년 4월 10일 가입했다. 여러 주요 잡지와 국제 조직으로부터 아프리카 최고 항공사상을 여러 번 수상했다. 2019년 12월 남아프리카 공화국 정부에 파산보호를 신청했고 2020년 5월 파산 절차에 들어갔으며, 정부는 파산 후 새로운 국영항공사를 만드는 방법을 선택했다. 대한민국에는 취항하지 않으며, 아시아나항공과의 코드셰어도 경영난으로 홍콩 노선이 단항되어 폐지됐다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "1929년 유니온 항공으로 설립됐다. 1934년 남아프리카 공화국 정부가 지분을 매입한 후 현재의 사명으로 변경했다. 같은 해 케이프타운, 더반, 요하네스버그 항로를 열었고, 1935년에 사우스 웨스트 아프리카 항공을 인수하여 나미비아의 수도 빈트후크와 노던 케이프 주 킴벌리 사이의 항공 우편 서비스를 시작했다. 1980년대 말 아파르트헤이트에 대한 세계 각국의 제재로 국제선 항로가 줄어들었으나, 1994년 아파르트헤이트를 철회한 후 옛 노선들을 회복하기 시작했다. 2006년 4월 10일 스타얼라이언스에 가입했다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "2019년 12월 남아프리카 공화국 정부에 파산보호를 신청했고, 2020년 코로나 19 사태로 2020년 5월 파산 절차에 들어갔다. 항공기를 반납하는 절차가 진행됐고 직원 해고도 추진됐으나, 2020년 5월 8일 남아프리카 공화국 법원이 임직원 해고절차를 중단하라고 명령했다. 2023년 6월 기준 보유 기종의 평균 기령은 10년이다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "1934년 남아프리카 공화국 정부가 지분을 매입해 현재 사명이 된 스타얼라이언스 가맹 항공사로, 2019년 12월 파산보호를 신청했다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "https://www.flysaa.com",
+  "entityLinks": {
+   "wikidata": "Q223763",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q223763",
+    "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4_%ED%95%AD%EA%B3%B5",
+    "https://en.wikipedia.org/wiki/South_African_Airways"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q223763",
+   "country": "남아프리카 공화국",
+   "inception": "1934",
+   "headquarters": "OR 탐보 국제공항",
+   "founders": [],
+   "parent": null,
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「남아프리카 항공」 요약과 위키데이터 Q223763 팩트를 근거로 편집"
+ },
+ "reviewedAt": null
+}

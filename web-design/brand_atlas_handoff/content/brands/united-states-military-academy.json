@@ -1,0 +1,75 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q9219",
+ "demand": {
+  "why": "국외",
+  "naver": 0.001,
+  "koViews": 682,
+  "enViews": 113966,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/united-states-military-academy-wd.png",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "united-states-military-academy",
+  "urlSlug": "united-states-military-academy",
+  "name": "미국 육군사관학교",
+  "nameKo": "미국 육군사관학교",
+  "nameEn": "United States Military Academy",
+  "definition": "미국 육군사관학교(United States Military Academy)는 뉴욕주 웨스트포인트 시에 위치한 미국 육군의 장교 양성 기관이다. 별칭은 웨스트 포인트(West Point)이다.",
+  "summary": "미국 육군사관학교(United States Military Academy)는 뉴욕주 웨스트포인트 시에 위치한 미국 육군의 장교 양성 기관이다. 별칭은 웨스트 포인트(West Point)이다.",
+  "industry": "브랜드·비즈니스",
+  "domainSlug": "brand-business",
+  "tier": "C_source_backed",
+  "rating": 4.533333333333333,
+  "image": "",
+  "logo": "",
+  "insight": "프랑스의 사관학교를 모델로 1802년 설립된 미국 육군의 장교 양성 기관으로, 졸업과 동시에 육군 소위로 임관시키며 웨스트 포인트라는 별칭으로 불린다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "미국 육군사관학교는 미국 육군의 장교 양성 기관으로 뉴욕주 웨스트포인트 시에 위치하며, 1802년에 사관학교로 설립되었다. 웨스트포인트는 뉴욕주 남동쪽에 있는 도시의 이름이며, 이 학교의 대명사로 일반적으로 쓰인다. 17세~22세의 독신 미국 시민 중에서 선발된 사관생도에게 4년간 소정의 교육을 실시한 뒤, 졸업과 동시에 육군 소위로 임관시키고 이학사(Bachelor of Science) 학위를 수여한다. 입학하면 미국 육군이 학비와 생활비를 모두 제공하고 월급도 지급하여 고등학생들에게 매우 인기가 높다. 2009년 포브스 선정 '최고의 미국 대학교 순위'에서 1위를 차지했다. 졸업생 중에는 대통령을 지낸 인물과 장군 등 저명한 정치가와 고위 장성이 많다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "웨스트포인트는 프랑스의 사관학교를 모델로 하여 1802년 7월 4일에 5명의 교관과 10명의 생도로 창립되었다. 당시 신생 미국의 군대를 이끌어가기 위한 사관학교로 설립되었으며, 뉴욕주 웨스트포인트 시에 자리 잡았다. 위키데이터에는 창업자가 토머스 제퍼슨, 모기업이 미국 육군부로 기록되어 있다. 졸업생 가운데에는 율리시스 그랜트 대통령과 드와이트 D. 아이젠하워 대통령, 더글러스 맥아더 장군, 조지 S. 패튼 장군, 노먼 슈워츠코프 장군과 같은 저명한 정치가나 고위 장성이 많다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "2020년 가을에 입학한 신입생은 12,294명의 지원자 중 9.8%만이 합격했다. 미국 입시정보 제공업체 프린스턴 리뷰는 2009년 7월 이 학교를 강의실 밖에서 도움이 필요하면 교수와 가장 쉽게 만날 수 있는 대학으로 선정했다. 입학 지원은 미군의 장성급 장교 또는 미국 정치인의 추천서가 있어야 가능하다. 이 추천서를 받기 위해 에세이를 작성해야 하며, 추천서를 얻은 뒤 입학 시험이 시작된다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "프랑스의 사관학교를 모델로 1802년 설립된 미국 육군의 장교 양성 기관으로, 졸업과 동시에 육군 소위로 임관시키며 웨스트 포인트라는 별칭으로 불린다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "https://www.westpoint.edu",
+  "entityLinks": {
+   "wikidata": "Q9219",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q9219",
+    "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EC%9C%A1%EA%B5%B0%EC%82%AC%EA%B4%80%ED%95%99%EA%B5%90",
+    "https://en.wikipedia.org/wiki/United_States_Military_Academy"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q9219",
+   "country": "미국",
+   "inception": "1802",
+   "headquarters": null,
+   "founders": [
+    "토머스 제퍼슨"
+   ],
+   "parent": "미국 육군부",
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「미국 육군사관학교」 요약과 위키데이터 Q9219 팩트를 근거로 편집"
+ },
+ "reviewedAt": null
+}

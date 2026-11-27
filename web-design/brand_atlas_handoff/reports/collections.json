@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-11-16",
+ "generatedAt": "2026-11-25",
  "counts": {
   "ai": 26,
   "fintech": 32,
   "banking": 93,
   "energy": 75,
-  "property": 43,
-  "airlines": 90,
-  "museums": 27,
+  "property": 44,
+  "airlines": 91,
+  "museums": 28,
   "fast-food": 60,
   "cafes": 34,
   "beer": 383,
@@ -5827,6 +5827,24 @@
    {
     "collection": "energy",
     "why": "wikidata Q2006989 P452=Q862571"
+   }
+  ],
+  "kolon-global": [
+   {
+    "collection": "property",
+    "why": "wikidata Q19939294 P452=Q385378"
+   }
+  ],
+  "south-african-airways": [
+   {
+    "collection": "airlines",
+    "why": "wikidata Q223763 P31=Q46970"
+   }
+  ],
+  "united-states-military-academy": [
+   {
+    "collection": "museums",
+    "why": "wikidata Q9219 P31=Q2772772"
    }
   ]
  }

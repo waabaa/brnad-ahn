@@ -1,0 +1,75 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q483564",
+ "demand": {
+  "why": "국내",
+  "naver": 0.045,
+  "koViews": 857,
+  "enViews": 0,
+  "gsc": 0
+ },
+ "logoCandidate": null,
+ "logoReview": null,
+ "record": {
+  "id": 0,
+  "slug": "stx-offshore-shipbuilding",
+  "urlSlug": "stx-offshore-shipbuilding",
+  "name": "케이조선",
+  "nameKo": "케이조선",
+  "nameEn": "STX Offshore & Shipbuilding",
+  "definition": "케이조선(STX Offshore & Shipbuilding)은 경상남도 창원시 진해구에 본사를 둔 대한민국의 조선업체이다. 1967년 동양조선공업(주)로 설립되었으며 2021년 7월 사명을 케이조선으로 변경했다.",
+  "summary": "케이조선(STX Offshore & Shipbuilding)은 경상남도 창원시 진해구에 본사를 둔 대한민국의 조선업체이다. 1967년 동양조선공업(주)로 설립되었으며 2021년 7월 사명을 케이조선으로 변경했다.",
+  "industry": "에너지·산업재",
+  "domainSlug": "industrial-energy",
+  "tier": "C_source_backed",
+  "rating": 3.5833333333333335,
+  "image": "",
+  "logo": "",
+  "insight": "'빅4'로 불리던 상장 조선사에서 상장폐지를 거쳐 2021년 케이조선으로 사명을 바꾼, 진해 조선소 기반의 대한민국 조선업체이다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "케이조선은 대한민국의 조선업체이다. 본사와 진해 조선소는 경상남도 창원시 진해구 명제로 60 (원포동)에 함께 있다. 한때 조선업계의 '빅4'로 불리던 코스피 상장 기업이었으나 분식회계 및 수익성 악화로 2014년 4월 상장폐지되었다. 2001년 (주)STX가 대동조선(주)를 인수한 뒤 STX조선, STX조선해양 등으로 사명을 바꿔 왔으며 2021년 7월 주식회사 케이조선이 되었다. 2012년 11월 13일에는 2012 한국의경영대상에서 연속 5회 생산혁신부문 종합대상을 수상하고 '명예의 전당'에 헌액되었다. 2025년 12월 19일 K-OTC로 지정되었으며, 태광이 미국 사모펀드와 인수를 추진하고 있다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "1962년 1월 부산시에 대한조선 철공소가 설립되었고, 1967년 동양조선공업(주)가 설립되었다. 1973년 1월 대동조선(주)로 상호를 변경했으며, 같은 해 8월 대한민국 최초로 컨테이너선(G/T 2,000톤급)을 건조했다. 1994년 진해시에서 조선소 건설에 착공했다. 2001년 (주)STX가 대동조선(주)를 인수했고 2002년 STX조선(주)로 상호를 변경했다. 2003년 증권거래소에 상장했고, 2008년 5월 Aker Yards(現 STX유럽)를 인수했으며, 2009년 3월 STX조선해양(주)로 사명을 변경했다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "대표 사업은 선박 건조이다. 1973년 8월 대한민국 최초로 컨테이너선(G/T 2,000톤급)을 건조했다. 2004년 세계 최초 SLS 건조공법을 개발했고, 2010년 세계 최초 광통신 디지털 용접시스템을 개발했다. 2006년 육상건조에서 세계 최단시간 30일을 달성했고, 2007년 육상건조 회전율 세계 기록을 연 15척으로 경신했다. 2008년 12월에는 도크건조 세계 기록을 연 13회전 28척 진수로 경신했다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "2014년 4월 분식회계 및 수익성 악화로 상장폐지되었다. 2021년 7월 주식회사 케이조선으로 사명을 변경했고, 2025년 12월 19일 K-OTC로 지정되었다. 태광이 미국 사모펀드와 인수를 추진하고 있다. 본사는 경상남도 창원시 진해구 명제로 60 (원포동)의 진해 조선소에 있다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "'빅4'로 불리던 상장 조선사에서 상장폐지를 거쳐 2021년 케이조선으로 사명을 바꾼, 진해 조선소 기반의 대한민국 조선업체이다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "http://www.stxship.co.kr",
+  "entityLinks": {
+   "wikidata": "Q483564",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q483564",
+    "https://ko.wikipedia.org/wiki/%EC%BC%80%EC%9D%B4%EC%A1%B0%EC%84%A0"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q483564",
+   "country": "대한민국",
+   "inception": "1967",
+   "headquarters": "창원시",
+   "founders": [],
+   "parent": null,
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「케이조선」 요약과 위키데이터 Q483564 팩트를 근거로 편집"
+ }
+}

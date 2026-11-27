@@ -1,0 +1,87 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q5770181",
+ "demand": {
+  "why": "국내",
+  "naver": 0.12,
+  "koViews": 873,
+  "enViews": 688,
+  "gsc": 0
+ },
+ "logoCandidate": "logos/korea-airports-corporation-wd.png",
+ "logoReview": "approved",
+ "record": {
+  "id": 0,
+  "slug": "korea-airports-corporation",
+  "urlSlug": "korea-airports-corporation",
+  "name": "한국공항공사",
+  "nameKo": "한국공항공사",
+  "nameEn": "Korea Airports Corporation",
+  "definition": "한국공항공사(Korea Airports Corporation)는 인천국제공항을 제외한 대한민국 내 14개 공항을 건설, 관리, 운영하는 대한민국의 공기업이다. 한국공항공사법에 따라 설립되었다.",
+  "summary": "한국공항공사(Korea Airports Corporation)는 인천국제공항을 제외한 대한민국 내 14개 공항을 건설, 관리, 운영하는 대한민국의 공기업이다. 한국공항공사법에 따라 설립되었다.",
+  "industry": "모빌리티",
+  "domainSlug": "mobility",
+  "tier": "C_source_backed",
+  "rating": 3.6166666666666667,
+  "image": "",
+  "logo": "",
+  "insight": "인천국제공항을 제외한 대한민국의 나머지 공항 14곳을 관리하고 운영하는 공기업이다. 항로시설과 해외 공항 사업까지 맡는 점이 특징이다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "한국공항공사는 한국공항공사법에 의거해 설립된 공기업으로, 항공수송을 원활하게 하고 국가경제의 발전과 국민복지의 증진에 기여하는 것을 목적으로 한다. 인천국제공항공사가 관리하는 인천국제공항을 제외한 대한민국의 모든 공항을 관리하고 운영한다. 관리 대상은 국제공항 7곳과 국내공항 7곳이며, 국제공항에는 김포, 김해, 제주, 대구, 청주, 무안, 양양이 포함된다. 공항 운영 외에 항로시설과 항공무선표지소 같은 항행 관련 시설도 맡아 왔다. 조직은 서울, 부산, 제주 지역본부와 여러 지사로 구성된다. 해외에서는 페루의 친체로 국제공항 사업에 참여한다. 모기업은 대한민국 국토교통부이다."
+   },
+   "origin": {
+    "title": "시작과 성장",
+    "body": "1980년 5월 30일 국제공항관리공단으로 설립되었고, 같은 해 7월 1일 김포국제공항을 인수해 운영하기 시작했다. 1983년에는 김해국제공항을, 1985년에는 제주국제공항을 차례로 인수해 운영했다. 1990년 4월 7일 명칭을 한국공항공단으로 바꿨고, 1991년에는 수도권 신공항건설사업이 추가되었다. 1994년 항로시설본부를 설립해 1995년부터 인수·운영했으며, 1999년에는 항공무선표지소를 인수했다. 2002년 1월 한국공항공사법이 제정·공포되었고, 같은 해 3월 2일 명칭을 한국공항공사로 변경했다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "핵심 사업은 공항의 건설, 관리, 운영이다. 관리 대상은 국제공항 7곳(김포, 김해, 제주, 대구, 청주, 무안, 양양)과 국내공항 7곳(울산, 광주, 여수, 포항경주, 사천, 군산, 원주)이다. 조직에는 건설시설본부, 글로컬사업본부, 항로시설본부, 안전보안본부가 있고 항공기술훈련원과 항공산업연구원도 둔다. 김포공항, 김해공항, 제주공항은 각각 서울지역본부, 부산지역본부, 제주지역본부가 맡는다. 국외에서는 친체로 국제공항 사업에서 2019년부터 페루 정부 대신 건설·시공사 선정, 공정 관리, 공항 시운전 등을 총괄했고, 2023년에는 운영지원 기술 컨설팅 사업 추진에 합의했다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "모기업은 대한민국 국토교통부이고 본사는 서울특별시에 있다. 현재 인천국제공항을 제외한 14개 공항을 관리하고 운영하며, 친체로 국제공항 사업 같은 해외사업도 이어 간다. 조직에는 신공항추진단, 스마트공항추진실, ESG경영실 등이 있다. 사장은 김원준으로, 2026년부터 재임 중이다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "인천국제공항을 제외한 대한민국의 나머지 공항 14곳을 관리하고 운영하는 공기업이다. 항로시설과 해외 공항 사업까지 맡는 점이 특징이다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "http://www.airport.co.kr",
+  "entityLinks": {
+   "wikidata": "Q5770181",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q5770181",
+    "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%AD%EA%B3%B5%ED%95%AD%EA%B3%B5%EC%82%AC",
+    "https://en.wikipedia.org/wiki/Korea_Airports_Corporation"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q5770181",
+   "country": "대한민국",
+   "inception": "1980",
+   "headquarters": "서울특별시",
+   "founders": [],
+   "parent": "대한민국 국토교통부",
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「한국공항공사」 요약과 위키데이터 Q5770181 팩트를 근거로 편집",
+  "founded": {
+   "date": "1980-05-30",
+   "precision": "day",
+   "sources": [
+    "wikidata",
+    "kowiki",
+    "text"
+   ],
+   "checkedAt": "2026-11-22"
+  }
+ },
+ "reviewedAt": null
+}

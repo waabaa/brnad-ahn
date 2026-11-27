@@ -1,0 +1,85 @@
+{
+ "importedAt": "2026-11-22",
+ "qid": "Q212329",
+ "demand": {
+  "why": "국외",
+  "naver": 0,
+  "koViews": 65,
+  "enViews": 56328,
+  "gsc": 0
+ },
+ "logoCandidate": null,
+ "logoReview": null,
+ "record": {
+  "id": 0,
+  "slug": "academy-of-motion-picture-arts-and-sciences",
+  "urlSlug": "academy-of-motion-picture-arts-and-sciences",
+  "name": "영화 예술 과학 아카데미",
+  "nameKo": "영화 예술 과학 아카데미",
+  "nameEn": "Academy of Motion Picture Arts and Sciences",
+  "definition": "영화 예술 과학 아카데미(Academy of Motion Picture Arts and Sciences)는 영화 산업에서 예술과 과학의 발전을 도모하기 위해 영화인들이 결성한 미국의 영화 전문 명예 단체이다.",
+  "summary": "영화 예술 과학 아카데미(Academy of Motion Picture Arts and Sciences)는 영화 산업에서 예술과 과학의 발전을 도모하기 위해 영화인들이 결성한 미국의 영화 전문 명예 단체이다.",
+  "industry": "미디어·엔터테인먼트",
+  "domainSlug": "media-entertainment",
+  "tier": "C_source_backed",
+  "rating": 4.533333333333333,
+  "image": "",
+  "logo": "",
+  "insight": "영화인들이 결성한 미국의 영화 전문 명예 단체로, 회원 투표로 선정하는 오스카상을 매년 시상하며 공로상과 학생상도 별도로 수여한다.",
+  "logoHistory": [],
+  "sections": {
+   "overview": {
+    "title": "개요",
+    "body": "이 단체는 영화업계 각 부문 출신 영화인들을 회원으로 삼고, 이들로 구성된 이사회가 운영과 정책 전반을 총괄한다. 미국 로스앤젤레스와 베벌리힐스에 본부를 두고 있으며, 영화 산업에서 예술과 과학의 발전을 도모하는 것을 목적으로 한다. 회원인 영화업계 전문 종사자는 6,000명 이상이며, 대부분 할리우드를 중심으로 한 미국 영화업계 종사자이지만 회원권은 국적과 거주지에 관계없이 전 세계 영화인을 대상으로 한다. 약칭으로 AMPAS, the Academy, the Motion Picture Academy로도 불린다. 매년 아카데미상을 거행하며 이를 오스카상(Oscars)이라고도 부른다. 경쟁 부문의 오스카상은 회원 투표로 선정한다."
+   },
+   "products": {
+    "title": "제품과 서비스",
+    "body": "대표 사업은 매년 거행하는 아카데미상으로, 오스카상(Oscars)이라고도 부른다. 경쟁 부문의 오스카상은 회원 투표로 선정한다. 이와 별도로 아카데미 이사회가 공로상인 명예 오스카(Honorary Oscar)를 선정하며, 영화 산업에 한 획을 그은 공로를 세운 인물에게 특별히 시상한다. 영화 제작자로 활동하는 대학교 학부생과 대학원생을 대상으로 하는 학생 아카데미상도 수여한다. 시상은 경쟁 부문의 오스카상, 이사회 선정의 명예 오스카, 학생 아카데미상의 세 갈래로 이루어진다."
+   },
+   "current": {
+    "title": "현재",
+    "body": "영화업계 전문 종사자 6,000명 이상이 회원으로 속해 있다. 회원은 대부분 할리우드를 중심으로 한 미국 영화업계 종사자이지만 회원권은 국적과 거주지에 관계없이 전 세계 영화인을 대상으로 한다. 각 부문 출신 영화인으로 구성된 이사회가 아카데미의 운영과 정책 전반을 총괄하며, 매년 아카데미상을 거행한다."
+   },
+   "identity": {
+    "title": "브랜드 정체성",
+    "body": "영화인들이 결성한 미국의 영화 전문 명예 단체로, 회원 투표로 선정하는 오스카상을 매년 시상하며 공로상과 학생상도 별도로 수여한다."
+   }
+  },
+  "timeline": [],
+  "publicReady": true,
+  "displayPriority": "normal",
+  "officialWebsite": "https://oscars.org",
+  "entityLinks": {
+   "wikidata": "Q212329",
+   "sameAs": [
+    "https://www.wikidata.org/wiki/Q212329",
+    "https://ko.wikipedia.org/wiki/%EC%98%81%ED%99%94_%EC%98%88%EC%88%A0_%EA%B3%BC%ED%95%99_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8",
+    "https://en.wikipedia.org/wiki/Academy_of_Motion_Picture_Arts_and_Sciences"
+   ],
+   "source": "wikidata ko sitelink (import 2026-09)"
+  },
+  "wikidata": {
+   "qid": "Q212329",
+   "country": "미국",
+   "inception": "1927",
+   "headquarters": "베벌리힐스",
+   "founders": [
+    "리처드 바델메스",
+    "잭 홀트",
+    "콘래드 네이글"
+   ],
+   "parent": null,
+   "fetchedAt": "2026-11-22"
+  },
+  "sourceNote": "한국어 위키백과 「영화 예술 과학 아카데미」 요약과 위키데이터 Q212329 팩트를 근거로 편집",
+  "founded": {
+   "date": "1927-05-11",
+   "precision": "day",
+   "sources": [
+    "wikidata",
+    "enwiki"
+   ],
+   "checkedAt": "2026-11-22"
+  }
+ }
+}
