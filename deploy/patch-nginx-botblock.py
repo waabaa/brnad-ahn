@@ -22,7 +22,7 @@ MAPS = Path("/etc/nginx/conf.d/13-brandatlas-botblock.conf")
 MARKER = "# bot-block (brand-atlas)"
 
 BAD_UA = ["Bytespider", "Python-urllib", "TernCrawler", "CCBot", "SemrushBot", "AhrefsBot", "Chrome/48.0.2564.116"]
-BAD_IP = ["195.178.110.102", "112.217.82.66"]
+BAD_IP = ["195.178.110.102"]
 
 MAPS_TEXT = (
     "# brand-atlas 수집봇 차단 목록 — deploy/patch-nginx-botblock.py 가 쓴다. 판정은 brandatlas 서버 블록에서만.\n"
