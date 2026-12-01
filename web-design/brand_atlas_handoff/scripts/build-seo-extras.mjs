@@ -24,7 +24,7 @@ import { isListed, isDirectory, byScore, hasLogo, hasKoreanName, groupByIndex, c
 import { tile, tiles, nameList, nameItem, oneLine, brandHref, assetHref, logoImg } from "./lib/markup.mjs";
 import { COLLECTIONS, collectionsOf, publishedCollections } from "./lib/collections.mjs";
 import { publishedGroups } from "./lib/groups.mjs";
-import { loadArticles, referencedSlugs } from "./lib/magazine.mjs";
+import { loadArticles, loadTranslations, referencedSlugs } from "./lib/magazine.mjs";
 import { historyTeaser, HISTORY_PATH } from "./lib/brand-history.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -37,6 +37,8 @@ const total = BRANDS.length;
 const listedTotal = LISTED.length;
 // 아틀라스 매거진 — 공개일이 지난 기사만(build-magazine과 같은 기준). 최신순.
 const ARTICLES = loadArticles(ROOT).sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
+// 영문판(build-magazine-en) — 한글 기사가 공개된 것만.
+const ARTICLES_EN = loadTranslations(ROOT, ARTICLES);
 const BRAND_BY_SLUG = new Map(BRANDS.map(b => [urlSlugOf(b), b]));
 const byName = (a, b) => String(koreanName(a) || a.name).localeCompare(String(koreanName(b) || b.name), "ko");
 const kstDay = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
@@ -739,10 +741,12 @@ const hubEntries = [
   ...(groupDrafts.length ? [["/pages/groups.html", "pages/groups.html"], ...groupDrafts.map(g => [`/group/${g.slug}.html`, `group/${g.slug}.html`])] : []),
   ["/month/", "month/index.html"], ...monthPages.map(mm => [`/month/${mm}.html`, `month/${mm}.html`]),
   ...(ARTICLES.length ? [["/magazine/", "magazine/index.html"]] : []),
+  ...(ARTICLES_EN.length ? [["/en/magazine/", "en/magazine/index.html"]] : []),
   ...(fs.existsSync(path.join(ROOT, HISTORY_PATH, "index.html")) ? [[`/${HISTORY_PATH}`, `${HISTORY_PATH}index.html`]] : []),
 ].map(([loc, rel]) => [`${ORIGIN}${loc}`, mtime(rel)])
   // 기사 lastmod는 원고의 공개일·수정일(파일 mtime은 재빌드마다 바뀐다).
-  .concat(ARTICLES.map(a => [`${ORIGIN}/magazine/${a.slug}.html`, a.modified || a.date]));
+  .concat(ARTICLES.map(a => [`${ORIGIN}/magazine/${a.slug}.html`, a.modified || a.date]))
+  .concat(ARTICLES_EN.map(a => [`${ORIGIN}/en/magazine/${a.slug}.html`, a.modified || a.date]));
 const brandEntries = indexable.map(b => {
   const slug = urlSlugOf(b);
   const led = pageDateLedger[slug];
@@ -817,6 +821,7 @@ if (fs.existsSync(path.join(ROOT, "rss.xml"))) fs.unlinkSync(path.join(ROOT, "rs
     ...countryDrafts.map(({ c, slug, arr }) => `- [${c}](${ORIGIN}/country/${slug}.html): ${arr.length}개 브랜드`),
     "",
     ...(ARTICLES.length ? ["## 아틀라스 매거진", ...ARTICLES.map(a => `- [${a.title}](${ORIGIN}/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
+    ...(ARTICLES_EN.length ? ["## Atlas Magazine (English)", ...ARTICLES_EN.map(a => `- [${a.title}](${ORIGIN}/en/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
     "## 주요 브랜드",
     ...top.map(b => `- [${displayName(b)}](${ORIGIN}/brand/${encodeURIComponent(urlSlugOf(b))}.html): ${String(b.definition || b.summary || "").replace(/\s+/g, " ").slice(0, 120)}`),
     "",

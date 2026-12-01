@@ -89,3 +89,62 @@ export function queueStatus(root) {
   const daysLeft = last ? Math.round((Date.parse(last) - Date.parse(today)) / 864e5) : 0;
   return { today, published: all.length - scheduled.length, scheduled, lastScheduled: last, daysLeft, low: daysLeft <= 14 };
 }
+
+// ─── 영문판 ────────────────────────────────────────────────────────────────
+// 번역 원고는 content/magazine-en/<en-slug>.md. 메타는 slug(영문)·source(한글 slug)·title·dek·kicker 뿐이고,
+// 공개일·호·순서·표지·브랜드 목록은 한글 원고에서 물려받는다(원천은 하나). 한글 기사가 공개되기 전에는 영문도 나오지 않는다.
+export const MAG_EN_DIR = "content/magazine-en";
+
+export function loadTranslations(root, koArticles) {
+  const dir = path.join(root, MAG_EN_DIR);
+  if (!fs.existsSync(dir)) return [];
+  const byKo = new Map(koArticles.map(a => [a.slug, a]));
+  const out = [];
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".md")).sort()) {
+    const raw = fs.readFileSync(path.join(dir, f), "utf8");
+    const m = /^---json\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
+    if (!m) throw new Error(`${f}: ---json 메타 블록이 없습니다`);
+    const meta = JSON.parse(m[1]);
+    for (const k of ["slug", "source", "title", "dek", "kicker"]) if (!meta[k]) throw new Error(`${f}: 메타 ${k} 누락`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.slug)) throw new Error(`${f}: slug는 ASCII kebab-case 여야 합니다(${meta.slug})`);
+    const ko = byKo.get(meta.source);
+    if (!ko) continue; // 한글 기사가 아직 공개 전이거나 없다
+    out.push({ ...ko, ...meta, koSlug: ko.slug, koTitle: ko.title, allowNumbers: [...(ko.allowNumbers || []), ...(meta.allowNumbers || [])], body: m[2].trim(), file: path.join(dir, f) });
+  }
+  const seen = new Set();
+  for (const a of out) { if (seen.has(a.slug)) throw new Error(`영문 slug 중복: ${a.slug}`); seen.add(a.slug); }
+  return out.sort((a, b) => a.issue - b.issue || a.order - b.order);
+}
+
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTH_RE_EN = new RegExp(`\\b(${MONTHS_EN.join("|")})(?:\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b)?`, "g");
+// 월·일은 표기가 달라(12월 ↔ December) 숫자 집합에서 빼고 따로 비교한다.
+const datesKo = (s) => [...s.matchAll(/(\d{1,2})월(?:\s*(\d{1,2})일)?/g)].map(m => `${Number(m[1])}-${m[2] ? Number(m[2]) : ""}`).sort();
+const datesEn = (s) => [...s.matchAll(MONTH_RE_EN)].map(m => `${MONTHS_EN.indexOf(m[1]) + 1}-${m[2] ? Number(m[2]) : ""}`).sort();
+const stripDatesKo = (s) => s.replace(/\d{1,2}월(?:\s*\d{1,2}일)?/g, " ");
+const stripDatesEn = (s) => s.replace(MONTH_RE_EN, " ");
+const nums = (s) => new Set([...plain(s).replace(/(\d),(\d{3})/g, "$1$2").matchAll(/\d+(?:\.\d+)?/g)].map(m => m[0]).filter(n => n.length >= 2));
+const cmdLines = (s) => s.split("\n").filter(l => /^::(plate|palette)\s/.test(l)).map(l => l.replace(/\|.*$/, "").trim());
+
+/** 번역 검증: 브랜드 링크·도판 구성이 한글 원고와 같고, 숫자 집합이 양방향으로 일치해야 한다(근거 없는 숫자는 verifyArticle). */
+export function verifyTranslation(en, ko, bySlug) {
+  const errors = verifyArticle(en, bySlug);
+  const a = referencedSlugs(en).sort().join(","), b = referencedSlugs(ko).sort().join(",");
+  if (a !== b) errors.push(`브랜드 slug 구성이 한글 원고와 다름\n    en: ${a}\n    ko: ${b}`);
+  if (cmdLines(en.body).join("\n") !== cmdLines(ko.body).join("\n")) errors.push("::plate/::palette 줄이 한글 원고와 다름");
+  const quotes = (s) => (s.match(/^::quote\s/gm) || []).length;
+  if (quotes(en.body) !== quotes(ko.body)) errors.push("::quote 개수가 한글 원고와 다름");
+  const h2 = (s) => (s.match(/^## /gm) || []).length;
+  if (h2(en.body) !== h2(ko.body)) errors.push(`소제목 수가 다름(en ${h2(en.body)} / ko ${h2(ko.body)})`);
+  const allowed = new Set([...(en.allowNumbers || [])].map(String));
+  const kt = ko.body + " " + ko.title + " " + ko.dek, et = en.body + " " + en.title + " " + en.dek;
+  const dk = datesKo(kt).join(","), de = datesEn(et).join(",");
+  if (dk !== de) errors.push(`월·일 표기가 한글 원고와 다름\n    en: ${de}\n    ko: ${dk}`);
+  const nk = nums(stripDatesKo(kt)), ne = nums(stripDatesEn(et));
+  for (const n of nk) if (!ne.has(n) && !allowed.has(n)) errors.push(`한글 원고의 숫자 ${n}이 영문에 없음`);
+  for (const n of ne) if (!nk.has(n) && !allowed.has(n)) errors.push(`영문에만 있는 숫자 ${n}`);
+  return errors;
+}
+
+/** 영문 읽는 시간(분) — 분당 220단어. */
+export const readingMinutesEn = (a) => Math.max(3, Math.round(plain(a.body).split(/\s+/).filter(Boolean).length / 220));

@@ -57,16 +57,18 @@ export function archetyposBanner(variant = "home") {
 }
 
 /** <head> 공용부. */
-export function head({ title, desc, canonical, ogImage, ogType = "website", robots = "index,follow", prefix = "../", jsonLd = "", extraHead = "" }) {
+export function head({ title, desc, canonical, ogImage, ogType = "website", robots = "index,follow", prefix = "../", jsonLd = "", extraHead = "", lang = "ko", alternates = [] }) {
+  const en = lang === "en";
+  const alt = alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}">`).join("");
   const img = ogImage || `${ORIGIN}/assets/objects/brand_atlas_logo_mark.png`;
   const ld = jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : "";
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta property="og:type" content="${ogType}"><meta property="og:site_name" content="브랜드 아틀라스"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}"><link rel="icon" href="${prefix}assets/objects/brand_atlas_logo_mark.png"><link rel="manifest" href="${prefix}site.webmanifest"><link rel="canonical" href="${canonical}"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="${prefix}styles.css?v=${CSS_V}">${ld}${extraHead}${gaSnippet()}</head>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}"><meta property="og:type" content="${ogType}"><meta property="og:site_name" content="${en ? "Brand Atlas" : "브랜드 아틀라스"}"><meta property="og:locale" content="${en ? "en_US" : "ko_KR"}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}"><link rel="icon" href="${prefix}assets/objects/brand_atlas_logo_mark.png"><link rel="manifest" href="${prefix}site.webmanifest"><link rel="canonical" href="${canonical}">${alt}<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="${prefix}styles.css?v=${CSS_V}">${ld}${extraHead}${gaSnippet()}</head>`;
 }
 
 /** 완성 HTML. */
-export function page({ title, desc, canonical, bodyHtml, jsonLd, active = "", prefix = "../", ogImage, ogType, robots, extraHead = "", bodyClass = "" }) {
-  return `${head({ title, desc, canonical, ogImage, ogType, robots, prefix, jsonLd, extraHead })}
-<body${bodyClass ? ` class="${bodyClass}"` : ""}><a href="#main-content" class="skip-nav">본문 바로가기</a>${header(active, prefix)}<main id="main-content">${bodyHtml}</main>${footer(prefix)}</body></html>`;
+export function page({ title, desc, canonical, bodyHtml, jsonLd, active = "", prefix = "../", ogImage, ogType, robots, extraHead = "", bodyClass = "", lang = "ko", alternates = [], headerHtml, footerHtml }) {
+  return `${head({ title, desc, canonical, ogImage, ogType, robots, prefix, jsonLd, extraHead, lang, alternates })}
+<body${bodyClass ? ` class="${bodyClass}"` : ""}><a href="#main-content" class="skip-nav">${lang === "en" ? "Skip to content" : "본문 바로가기"}</a>${headerHtml ?? header(active, prefix)}<main id="main-content">${bodyHtml}</main>${footerHtml ?? footer(prefix)}</body></html>`;
 }
 
 export function collectionJsonLd({ name, description, url, crumbs, items }) {

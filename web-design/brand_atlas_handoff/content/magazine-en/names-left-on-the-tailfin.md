@@ -1,0 +1,44 @@
+---json
+{"slug":"names-left-on-the-tailfin","source":"2026-12-collect-airlines","title":"Names Left on the Tailfin","dek":"Accidents, mergers and bankruptcies have changed the faces of airlines. Eight carriers' liveries and logos, read side by side.","kicker":"Airlines","allowNumbers":["79.9","1,000"]}
+---
+An aircraft's tailfin is the largest sign a company owns. Its name and character are carried there, and it is common for only the colours to stay in memory after the company itself is gone. This article reads eight airlines side by side. Six are names remembered for the moment they redesigned their livery and logo; the other two are names competing today in Korean skies on colour and routes. The question here is what made each airline change its face.
+
+## New faces after accidents and losses
+
+[Eastern Airlines](brand:eastern-airlines) was an American carrier that flew until 1991. In the early 1960s, as frequent accidents, poor reviews of its service and heavy losses piled up, Floyd Hall, who became president at the end of 1963, called in the corporate identity firm Lippincott & Margulies. The design was ready in 1964, and by 1965 the entire fleet wore it. Two shades of blue ran along the fuselage and bent upward at the tail, so employees called it the "hockey stick". The upper blue was officially named Caribbean Blue and the lower one Ionosphere Blue. The livery lasted about 26 years with almost no change.
+
+The point was not a single stripe but its reach. Every point of contact, from aircraft livery to cabin crew uniforms, tickets, in-flight menus, baggage tags and ground signage, was tied into one system. "Wings of Man", often mentioned alongside it, was not the name of the livery but a slogan created by an advertising agency in the late 1960s. The company ceased operations in January 1991 and was liquidated, but the livery remained a textbook example of 1960s corporate identity.
+
+[Hughes Airwest](brand:hughes-airwest) began in April 1968. Three regional carriers in the West, Bonanza Air Lines, Pacific Air Lines and West Coast Airlines, merged to form Air West, which passed to Howard Hughes and became Hughes Airwest in 1970. In June 1971 came the Flight 706 accident, a mid-air collision with a Marine Corps fighter near Duarte. That same year the airline unveiled a livery that painted the entire aircraft Sundance Yellow. The designer Mario Zamparelli trimmed it in Universe Blue and matched the crew uniforms to the same scheme. People called the aircraft the "Flying Banana", and the company adopted the slogan "Top Banana in the West". The conspicuous colour also served the practical purpose of improving visibility.
+
+The two companies carried the same burden: accidents and a poor reputation. Eastern tried to win back trust with a thin line and a system; Hughes Airwest filled the whole fuselage with yellow to catch the eye first. Hughes Airwest disappeared as an independent brand when Republic Airlines acquired it in October 1980.
+
+::plate eastern-airlines, hughes-airwest, bea | Liveries that followed accidents and bad press: blue stripes, a yellow fuselage, a tailfin cut from a flag.
+
+## Nationality in flags and type
+
+[BEA](brand:bea) was a British short-haul flag carrier, launched through nationalization in 1946. As competition intensified in the late 1960s, its previous livery, a red square on a white tailfin, began to look dated. FHK Henrion, who took on the redesign, cut elements of the Union Jack to the angle of the vertical tailfin and reshaped them as the "Speedjack". At a time when almost no airline used its national flag as a livery insignia, the choice was original. After approval, a two-volume design manual was produced, and some 100 aircraft, more than 1,000 vehicles and 183 buildings across Europe were converted to the new system.
+
+[Swissair](brand:swissair) solved the same problem with type. In 1978, ahead of its 50th anniversary in 1981, Karl Gerstner took on a new identity. Rather than drawing the logo by hand, he set it in type, so that the typeface could be used directly as the house face. He chose Futura Bold for display and Times for text. No separate symbol was created. The Swiss cross that had always been on the tailfin was set inside a lozenge, and the red was moved from a cool shade to a warm cinnabar.
+
+The company, nicknamed the "flying bank" for its solid finances, suspended operations in October 2001, and on April 1, 2002 its last flight, from São Paulo, landed in Zurich. On the same day its regional subsidiary Crossair renamed itself Swiss International Air Lines and took over its routes and aircraft. BEA, too, merged with BOAC in April 1974 to become British Airways. The two airlines' names are gone, but the systems they built from a flag and from type remain as design case studies.
+
+## A mark kept long, and a mark brought back
+
+The identity of [American Airlines](brand:american-airlines) was created in 1967 by the Italian designer Massimo Vignelli with Heinz Waibl. The AA logotype, set in Helvetica, was split half red and half blue, and the tailfin carried the two As and an eagle. Vignelli refused to draw the eagle himself, and the office of Henry Dreyfuss took on the task. The eagle even became the subject of a dispute in which pilots threatened to strike. The identity held for 45 years before it was replaced in 2013, at the time of the merger with US Airways, by FutureBrand's "Flight Symbol". Vignelli criticized the change sharply, saying there had been no reason to change and that the logo was known around the world.
+
+[Japan Airlines](brand:japan-airlines) chose the opposite path and returned. In 1958, ahead of the introduction of the Boeing 707, Jerry Huff drew the red crane Tsurumaru, which was formally adopted in 1959. Inspired by samurai family crests, the mark compressed flight and Japaneseness into just two colours, red and white, and symmetrical curves. In 1989 Landor kept the Tsurumaru but replaced the fuselage lettering with a new "JAL" graphic. The Tsurumaru gave way to the "Arc of the Sun" at the 2002 merger with Japan Air System. After bankruptcy and rehabilitation in 2010, it returned in April 2011. It can be read as a declaration of going back to the roots after a crisis.
+
+::plate swissair, american-airlines, japan-airlines | Type, an eagle and a crane: marks that were used for decades or called back into service.
+
+## Two low-cost carriers in Korean skies
+
+[T'way Air](brand:tway-air) was launched in 2010 as a reorganization of Hansung Airlines. After new investors acquired it, it started with two Boeing 737-800s and returned to the Gimpo–Jeju route that year. The logo is entirely lowercase, and the apostrophe is both a possessive, signalling that the airline will listen to its customers, and a speech bubble. The colours are Carnival Red and Queen Anne Green. What set this airline apart was decisiveness more than colour. In 2024 it began flying to Zagreb, the first European route operated by a low-cost carrier with a wide-body aircraft; in 2025 it became part of the Daemyung Sono Group; and in 2026 it decided to change its name to Trinity Airways.
+
+[Jeju Air](brand:jeju-air) was founded in 2005 jointly by the Aekyung Group and Jeju Special Self-Governing Province. Its core colour is an orange taken from Jeju tangerines, and the i in the English logo is shaped like a flag. The tailfin carries a pattern of Jeju's stones, wind and island. Its competitiveness comes from operating a single aircraft type built around the Boeing 737-800, a low-cost model that reduces maintenance, training and parts costs. Consolidated revenue in 2024 was the highest on record, but operating profit was 79.9 billion won, about half the previous year's, and after the accident at Muan Airport at the end of that year, restoring trust in its safety remained the task ahead.
+
+## Side by side
+
+Set the eight side by side and the moment a face changes usually coincides with a crisis or a change in ownership structure. For Eastern it was accidents and losses, for Hughes Airwest an accident, for American Airlines and Japan Airlines a merger, and for T'way Air an acquisition. The ways of choosing a symbol differ too: BEA cut up a flag, Swissair put type first, American Airlines and Japan Airlines drew a bird, and Jeju Air borrowed the colour of a fruit.
+
+The liveries of the 1960s and 70s, once settled, lasted for decades. Eastern's blue stripes lasted about 26 years, and American Airlines' mark 45. For today's two low-cost carriers, the fleet, the parent company and the name move before the colours do. Eastern, Hughes Airwest, BEA and Swissair left liveries that survived as case studies after the companies disappeared, and Japan Airlines revived a mark it had put away. One reading is that, for an airline, a livery easily becomes an asset that outlives the company.

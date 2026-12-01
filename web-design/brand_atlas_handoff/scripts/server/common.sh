@@ -26,6 +26,7 @@ build_site() {
   { node scripts/assign-groups.mjs | tail -1 || echo "  ! 그룹 편입 실패"; } &&
   node scripts/build-brand-pages.mjs | tail -1 &&
   node scripts/build-magazine.mjs &&
+  node scripts/build-magazine-en.mjs &&
   node scripts/build-brand-history.mjs &&
   node scripts/build-seo-extras.mjs | tail -1
 }

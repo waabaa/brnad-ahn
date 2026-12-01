@@ -13,7 +13,7 @@ import { esc, page, breadcrumbs } from "./lib/page-shell.mjs";
 import { hasLogo } from "./lib/archive.mjs";
 import { assetHref, brandHref } from "./lib/markup.mjs";
 import crypto from "node:crypto";
-import { loadArticles, verifyArticle, referencedSlugs, readingMinutes, queueStatus } from "./lib/magazine.mjs";
+import { loadArticles, loadTranslations, verifyArticle, referencedSlugs, readingMinutes, queueStatus } from "./lib/magazine.mjs";
 
 const PREVIEW = process.argv.includes("--preview"); // 공개일 전 원고까지 로컬에서 미리 본다(배포 금지)
 
@@ -153,6 +153,10 @@ for (const a of articles) {
 }
 if (failed) { console.error(`원고 ${failed}건이 검증을 통과하지 못했습니다 — 매거진을 빌드하지 않습니다.`); process.exit(1); }
 
+// 영문판이 있는 기사에는 hreflang 쌍을 단다(영문 기사는 build-magazine-en 이 만든다).
+const EN = new Map(loadTranslations(ROOT, articles).map(t => [t.koSlug, t]));
+const koAlternates = (koUrl, enUrl) => [{ hreflang: "ko", href: koUrl }, { hreflang: "en", href: enUrl }, { hreflang: "x-default", href: koUrl }];
+
 const written = [];
 articles.forEach((a, i) => {
   const cast = castOf(a);
@@ -176,7 +180,7 @@ ${(() => { const rel = relatedFor(a, articles, [prev, next].filter(Boolean)); re
 <nav class="next mw" aria-label="다른 기사">${prev ? `<a class="prev" href="${prev.slug}.html"><small>이전 기사</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}${next ? `<a class="nxt" href="${next.slug}.html"><small>다음 기사</small><b>${esc(next.title)}</b></a>` : `<a class="nxt" href="./#issue-${a.issue}"><small>${issueLabel(a.issue)}</small><b>목차로</b></a>`}</nav>
 </article>`;
   const ogImage = hero[0] && hasLogo(hero[0]) ? `${ORIGIN}/${String(hero[0].logo).replace(/^\.?\//, "")}` : undefined;
-  const html = page({ title: `${a.title} | 아틀라스 매거진`, desc: a.dek, canonical: url, bodyHtml: body, jsonLd: articleJsonLd(a, url, cast), active: "magazine", ogType: "article", ogImage, extraHead, bodyClass: "mag" });
+  const html = page({ title: `${a.title} | 아틀라스 매거진`, desc: a.dek, canonical: url, bodyHtml: body, jsonLd: articleJsonLd(a, url, cast), active: "magazine", ogType: "article", ogImage, extraHead, bodyClass: "mag", alternates: EN.has(a.slug) ? koAlternates(url, `${ORIGIN}/en/magazine/${EN.get(a.slug).slug}.html`) : [] });
   if (writeIfChanged(path.join(OUT, `${a.slug}.html`), html)) written.push(a.slug);
 });
 
@@ -207,7 +211,7 @@ ${band.length >= 6 ? `<div class="band tall" role="img" aria-label="이번 호�
 ${archiveSec}
 <section class="about-mag"><div class="mw-wide"><h2>아틀라스 매거진은</h2><p>브랜드 아틀라스의 브랜드 항목을 가로질러 읽는 기획 지면입니다. 한 브랜드의 사전 항목으로는 보이지 않는 흐름을 여러 브랜드를 나란히 놓고 봅니다. 누가 그렸는지, 왜 이름을 바꿨는지, 어떤 색을 골랐는지 같은 것들입니다. 사실은 수록된 브랜드 항목에 기록된 것만 씁니다.</p></div></section>`;
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "아틀라스 매거진", url, inLanguage: "ko-KR", hasPart: [...articles].reverse().map(a => ({ "@type": "Article", headline: a.title, url: `${ORIGIN}/magazine/${a.slug}.html` })) });
-  const html = page({ title: `아틀라스 매거진 ${issueLabel(issue)} — ${cover.title} | 브랜드 아틀라스`, desc: `${monthOf(cover.date)}호. ${inIssue.map(a => a.title).join(" · ")}`, canonical: url, bodyHtml: body, jsonLd, active: "magazine", extraHead: `${extraHead}<script src="${P}assets/magazine-archive.js?v=${fileVer("assets/magazine-archive.js")}" defer></script>`, bodyClass: "mag mag-index" });
+  const html = page({ title: `아틀라스 매거진 ${issueLabel(issue)} — ${cover.title} | 브랜드 아틀라스`, desc: `${monthOf(cover.date)}호. ${inIssue.map(a => a.title).join(" · ")}`, canonical: url, bodyHtml: body, jsonLd, active: "magazine", extraHead: `${extraHead}<script src="${P}assets/magazine-archive.js?v=${fileVer("assets/magazine-archive.js")}" defer></script>`, bodyClass: "mag mag-index", alternates: EN.size ? koAlternates(url, `${ORIGIN}/en/magazine/`) : [] });
   if (writeIfChanged(path.join(OUT, "index.html"), html)) written.push("index");
 }
 // 원고가 사라진 기사 파일 정리
