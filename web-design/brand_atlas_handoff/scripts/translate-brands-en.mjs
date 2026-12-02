@@ -53,18 +53,14 @@ ${feedback ? `\nYour previous answer failed verification. Fix exactly these prob
 }
 
 async function viaGateway(prompt) {
-  let waited = 0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     try {
       const res = await fetch(GW, { method: "POST", headers: { Authorization: `Bearer ${GW_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ provider: "claude", prompt, fallback: false, timeout_ms: 300000, max_tokens: 8000 }), signal: AbortSignal.timeout(310000) });
       const j = await res.json().catch(() => null);
       if (j?.ok && j.content) return String(j.content);
       const err = j?.error;
-      if (err?.code === "rate_limit") {
-        const w = (Number(err.retry_after_s) || 120) + 5; waited += w;
-        if (w > 600 || waited > 900) { console.warn(`  게이트웨이 한도(${err.limit_scope}) — 이번 실행 중단`); return null; }
-        await new Promise(r => setTimeout(r, w * 1000)); i--; continue;
-      }
+      // 한도(429)는 기다리지 않는다 — 재시도 루프 없이 이번 실행을 접고 다음 날 이어 간다(게이트웨이 세션 요청 2026-12-02).
+      if (err?.code === "rate_limit") { console.warn(`  게이트웨이 한도(${err.limit_scope || "?"}) — 이번 실행 중단`); return null; }
       if (err) console.warn(`  게이트웨이 오류: ${JSON.stringify(err).slice(0, 160)}`);
     } catch (e) { console.warn(`  게이트웨이 연결 실패(${e.message})`); }
     await new Promise(r => setTimeout(r, 8000 * (i + 1)));
