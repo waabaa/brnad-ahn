@@ -21,7 +21,7 @@ const SOURCE_LABEL = { definition: "정의문", wikidata: "위키데이터", wik
 // 같은 항목이 여러 벌 들어온 레코드가 있다(예: "창업자: X; CEO: Y; 창업자: X").
 // 중복은 본문과 JSON-LD에 그대로 반복돼 저품질 신호가 되므로 렌더 단계에서 걷어낸다.
 // `키: 값` 목록일 때만 항목 단위로 다시 쪼갠다 — 산문은 콜론이 문장 부호라 건드리지 않는다.
-function dedupeSegments(text) {
+export function dedupeSegments(text) {
   const raw = String(text || "");
   if (!raw.includes(";")) return raw;
   let segs = raw.split(";").map(s => s.trim()).filter(Boolean);

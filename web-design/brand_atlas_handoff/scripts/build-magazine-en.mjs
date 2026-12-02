@@ -12,6 +12,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ORIGIN, latinName, koreanName, urlSlugOf } from "./lib/brand-seo.mjs";
 import { esc, page } from "./lib/page-shell.mjs";
+import { enHeader as hdr, enFooter as ftr } from "./lib/en-shell.mjs";
 import { hasLogo } from "./lib/archive.mjs";
 import { assetHref, brandHref } from "./lib/markup.mjs";
 import { loadArticles, loadTranslations, verifyTranslation, referencedSlugs, readingMinutesEn } from "./lib/magazine.mjs";
@@ -38,13 +39,6 @@ const longDate = (d) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8
 const monthOf = (d) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const issueLabel = (n) => `No.${String(n).padStart(2, "0")}`;
 const enName = (b) => latinName(b) || b.name || koreanName(b);
-
-// ─── 영문 셸 ───────────────────────────────────────────────────────────────
-const LOGO = `<a class="logo" href="./"><span class="logo-mark"></span><span>Brand Atlas<small>ATLAS MAGAZINE</small></span></a>`;
-function enHeader(koHref) {
-  return `<header class="site-header"><div class="bar">${LOGO}<nav class="nav" aria-label="Main"><a class="active" aria-current="page" href="./">Magazine</a><a href="${P}index.html" hreflang="ko" lang="ko">한국어 사이트</a>${koHref ? `<a href="${koHref}" hreflang="ko" lang="ko">한국어로 읽기</a>` : ""}</nav></div></header>`;
-}
-const enFooter = () => `<footer class="site-footer"><div class="inner"><div class="brand">${LOGO}<p>Brand Atlas is a Korean-language brand dictionary. Atlas Magazine reads across its entries: who drew a logo, why a company changed its name, which colors a brand chose. Facts come only from the entries.</p></div><div><h4>Read</h4><ul><li><a href="./">Atlas Magazine</a></li><li><a href="${P}index.html" hreflang="ko" lang="ko">브랜드 아틀라스 (Korean)</a></li><li><a href="${P}pages/about.html" hreflang="ko" lang="ko">About (Korean)</a></li></ul></div></div></footer>`;
 
 // ─── 본문 렌더 ─────────────────────────────────────────────────────────────
 function inline(s) {
@@ -178,7 +172,7 @@ ${rel.length ? `<aside class="more-reads mw" aria-labelledby="mr-${a.slug}"><h2 
 <nav class="next mw" aria-label="More articles">${prev ? `<a class="prev" href="${prev.slug}.html"><small>Previous</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}${next ? `<a class="nxt" href="${next.slug}.html"><small>Next</small><b>${esc(next.title)}</b></a>` : `<a class="nxt" href="./#issue-${a.issue}"><small>${issueLabel(a.issue)}</small><b>Back to contents</b></a>`}</nav>
 </article>`;
   const ogImage = hero[0] && hasLogo(hero[0]) ? `${ORIGIN}/${String(hero[0].logo).replace(/^\.?\//, "")}` : undefined;
-  const html = page({ title: `${a.title} | Atlas Magazine`, desc: a.dek, canonical: enUrl(a), bodyHtml: body, jsonLd: articleJsonLd(a, cast), ogType: "article", ogImage, extraHead, bodyClass: "mag", prefix: P, lang: "en", alternates: alternatesFor(a), headerHtml: enHeader(koUrl(a)), footerHtml: enFooter() });
+  const html = page({ title: `${a.title} | Atlas Magazine`, desc: a.dek, canonical: enUrl(a), bodyHtml: body, jsonLd: articleJsonLd(a, cast), ogType: "article", ogImage, extraHead, bodyClass: "mag", prefix: P, lang: "en", alternates: alternatesFor(a), headerHtml: hdr(P, koUrl(a), "magazine"), footerHtml: ftr(P) });
   if (writeIfChanged(path.join(OUT, `${a.slug}.html`), html)) written.push(a.slug);
 });
 
@@ -208,7 +202,7 @@ ${pastNos.length ? `<section class="archive-sec"><div class="mw-wide"><h2 class=
 <section class="about-mag"><div class="mw-wide"><h2>About Atlas Magazine</h2><p>Atlas Magazine reads across the entries of Brand Atlas, a Korean-language brand dictionary. Placing several brands side by side shows patterns a single entry cannot: who drew a logo, why a company renamed itself, which colors a brand chose. Every fact comes from the entries. The English edition translates the Korean articles; brand links lead to the Korean entries.</p></div></section>`;
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Atlas Magazine", url, inLanguage: "en", hasPart: [...articles].reverse().map(a => ({ "@type": "Article", headline: a.title, url: enUrl(a) })) });
   const alternates = [{ hreflang: "ko", href: `${ORIGIN}/magazine/` }, { hreflang: "en", href: url }, { hreflang: "x-default", href: `${ORIGIN}/magazine/` }];
-  const html = page({ title: `Atlas Magazine ${issueLabel(issue)} — ${cover.title} | Brand Atlas`, desc: `${monthOf(cover.date)}. ${inIssue.map(a => a.title).join(" · ")}`, canonical: url, bodyHtml: body, jsonLd, extraHead, bodyClass: "mag mag-index", prefix: P, lang: "en", alternates, headerHtml: enHeader(`${ORIGIN}/magazine/`), footerHtml: enFooter() });
+  const html = page({ title: `Atlas Magazine ${issueLabel(issue)} — ${cover.title} | Brand Atlas`, desc: `${monthOf(cover.date)}. ${inIssue.map(a => a.title).join(" · ")}`, canonical: url, bodyHtml: body, jsonLd, extraHead, bodyClass: "mag mag-index", prefix: P, lang: "en", alternates, headerHtml: hdr(P, `${ORIGIN}/magazine/`, "magazine"), footerHtml: ftr(P) });
   if (writeIfChanged(path.join(OUT, "index.html"), html)) written.push("index");
 }
 if (fs.existsSync(OUT)) for (const f of fs.readdirSync(OUT)) if (f.endsWith(".html") && f !== "index.html" && !articles.some(a => `${a.slug}.html` === f)) fs.rmSync(path.join(OUT, f));

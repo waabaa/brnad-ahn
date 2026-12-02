@@ -1,0 +1,58 @@
+{
+ "slug": "namyang-dairy",
+ "nameKo": "남양유업",
+ "nameEn": "Namyang Dairy",
+ "sourceHash": "93ddfdd7c92e",
+ "translatedAt": "2026-12-01",
+ "engine": "claude",
+ "lead": "Namyang Dairy (Namyang Dairy Products) is a leading Korean dairy company founded in 1964.",
+ "industry": "Food & Beverage",
+ "sections": {
+  "overview": "Namyang Dairy is a leading Korean dairy and food company. Its founder, Hong Du-yeong, established it on March 13, 1964, believing that Korean children should be raised on domestically made infant formula. In 1967 it released Namyang Formula, the first Korean-made infant formula, and so opened a formula market in a country that had almost no dairy industry. In 1991 it moved into beverages with the fermented milk Bulgaris. The company passed through two turning points: the 2013 scandal over its abuse of agency stores and the 2021 Bulgaris affair. In 2024 control passed to the private equity firm Hahn & Company, ending 60 years of owner management. With annual sales of around 900 billion won, it is a mid-sized dairy company.",
+  "origin": "Namyang Dairy began in the 1960s, when Korea imported all of its infant formula. Hong Du-yeong, then a trader, aimed to make Korea self-sufficient in formula. He founded the company in March 1964 and built its first factory in Cheonan, South Chungcheong Province, the following year. Korea had no dairy base to draw on, so the company brought in technology from Denmark and other countries. After 3 years of work, the first Korean-made Namyang Formula appeared in January 1967. Its success was the first turning point and made Namyang a byword for infant nutrition. The second came in January 1991 with Bulgaris, a Bulgarian-style live fermented milk. The launch carried the business beyond formula into fermented milk and beverages, and the lineup grew to include DHA Einstein Milk and the Agisarang infant formula series. In the 2000s the company entered the coffee market with French Café Coffee Mix. It grew into a full-line dairy processor with production sites across the country, including Cheonan, Sejong, Gyeongju and Naju.",
+  "identity": "For 60 years Namyang Dairy's core values rested on its founding story: children's health and domestic self-sufficiency. This was an emotional promise aimed at parents, the main buyers of formula and milk. Repeated scandals damaged that promise. After the 2024 change of control, the company carried out a full rebrand in March 2025, adopting the slogan and CI 'A Healthy Start'. The new CI uses a soft, curved typeface inspired by the logo of its flagship product Masinneun Uyu GT. Its symbol is based on the shape of a smiling mouth and stands for 'a vessel holding a healthy start to the day' and for customers' smiles. The warm curves and bright smile of the visual tone were chosen to rebuild trust. The brand voice was reset to put ESG and ethical management first, a deliberate reversal of the company's past image as rigid and closed.",
+  "products": "The range centers on dairy products such as milk, infant formula, fermented milk and cheese, and extends to beverages, coffee and health functional foods. Key products are Masinneun Uyu GT, the fermented milk Bulgaris, the infant formulas Agisarang and Imperial Dream, and French Café Coffee Mix. Products are sold through general retail channels, including hypermarkets, convenience stores and online, and through specialist sales networks for infant products such as formula.",
+  "current": "The headquarters is in the Dosan 240 Building, 240 Dosan-daero, Gangnam-gu, Seoul. The ownership structure was settled by a Supreme Court ruling in January 2024. The private equity firm Hahn & Company, through Hahn & Co Yuup Holdings, is now the largest shareholder with about 63% of common shares, and 60 years of owner management have ended. The company is Korean. Consolidated sales were about 996.8 billion won in 2023, about 952.8 billion won in 2024 and about 914.1 billion won in 2025. In 2025 it posted an operating profit of about 5.1 billion won, its first profit in 6 years."
+ },
+ "timeline": [
+  {
+   "year": 1964,
+   "text": "Namyang Dairy founded. Hong Du-yeong established Namyang Dairy in Seoul, with infant formula production as its main business"
+  },
+  {
+   "year": 1970,
+   "text": "Growth of the formula and dairy market. As demand for formula and dairy products rose during industrialization, the company expanded production and built a nationwide distribution network"
+  },
+  {
+   "year": 1990,
+   "text": "Product diversification. The company diversified into new categories such as coffee (French Café) and fermented milk (Bulgaris)"
+  },
+  {
+   "year": 2013,
+   "text": "Agency abuse scandal exposed. A recorded phone call was released in which a company sales employee forced stock onto an agency store, sparking public controversy. A consumer boycott spread afterward"
+  },
+  {
+   "year": 2021,
+   "text": "Bulgaris COVID-19 efficacy controversy. The company announced research results suggesting that its fermented milk Bulgaris had an inhibitory effect against COVID-19, which caused controversy. The CEO later issued a public apology"
+  },
+  {
+   "year": 2021,
+   "text": "Sale agreement with Hahn & Company. While dealing with the Bulgaris affair, the owner family announced that it had signed an agreement to sell its controlling stake to the private equity firm Hahn & Company"
+  },
+  {
+   "year": 2021,
+   "text": "Legal dispute over the sale. The owner family refused to carry out the sale agreement, leading to years of litigation with Hahn & Company"
+  },
+  {
+   "year": 2024,
+   "text": "Final ruling in the control dispute. After lengthy litigation, a court ruling settled whether the sale agreement would be carried out and who would control the company"
+  }
+ ],
+ "allowNumbers": [
+  "900",
+  "996.8",
+  "952.8",
+  "914.1",
+  "5.1"
+ ]
+}

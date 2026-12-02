@@ -126,6 +126,18 @@ const stripDatesEn = (s) => s.replace(MONTH_RE_EN, " ");
 const nums = (s) => new Set([...plain(s).replace(/(\d),(\d{3})/g, "$1$2").matchAll(/\d+(?:\.\d+)?/g)].map(m => m[0]).filter(n => n.length >= 2));
 const cmdLines = (s) => s.split("\n").filter(l => /^::(plate|palette)\s/.test(l)).map(l => l.replace(/\|.*$/, "").trim());
 
+/** 숫자·월일 대조(한글 원문 ↔ 영문 번역). 브랜드 영문판도 같은 기준을 쓴다. */
+export function numberDiff(koText, enText, allow = []) {
+  const errors = [];
+  const allowed = new Set(allow.map(String));
+  const dk = datesKo(koText).join(","), de = datesEn(enText).join(",");
+  if (dk !== de) errors.push(`월·일 표기가 원문과 다름 (en: ${de} / ko: ${dk})`);
+  const nk = nums(stripDatesKo(koText)), ne = nums(stripDatesEn(enText));
+  for (const n of nk) if (!ne.has(n) && !allowed.has(n)) errors.push(`원문의 숫자 ${n}이 번역에 없음`);
+  for (const n of ne) if (!nk.has(n) && !allowed.has(n)) errors.push(`번역에만 있는 숫자 ${n}`);
+  return errors;
+}
+
 /** 번역 검증: 브랜드 링크·도판 구성이 한글 원고와 같고, 숫자 집합이 양방향으로 일치해야 한다(근거 없는 숫자는 verifyArticle). */
 export function verifyTranslation(en, ko, bySlug) {
   const errors = verifyArticle(en, bySlug);

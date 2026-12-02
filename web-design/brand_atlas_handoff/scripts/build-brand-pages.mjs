@@ -15,6 +15,7 @@ import {
   countryOf, foundedYear, bodyTextLength, urlSlugOf, THIN_THRESHOLD,
 } from "./lib/brand-seo.mjs";
 import { page as shell, esc } from "./lib/page-shell.mjs";
+import { loadEnBrands } from "./lib/brand-en.mjs";
 import { renderBrandPage } from "./lib/brand-render.mjs";
 import { isDirectory, isNoindex, byScore, isListed } from "./lib/archive.mjs";
 import { publishedCollections } from "./lib/collections.mjs";
@@ -49,6 +50,9 @@ sandbox.brandUrl = (b) => `../brand/${encodeURIComponent(urlSlugOf(b))}.html`;
 const collectionHubs = publishedCollections(BRANDS, isListed);
 const groupHubs = new Map([...publishedGroups(BRANDS, isListed, urlSlugOf)].map(([k, { label }]) => [k, label]));
 const countryHubs = new Set(fs.existsSync(path.join(ROOT, "country")) ? fs.readdirSync(path.join(ROOT, "country")).filter(f => f.endsWith(".html")).map(f => f.replace(/\.html$/, "")) : []);
+
+// 영문판이 있는 브랜드(en/brand/<slug>.html)는 한국어 페이지 <head>에 hreflang 쌍을 단다 — 본문·신선도 원장에는 영향이 없다.
+const EN_SLUGS = new Set([...loadEnBrands(ROOT).keys()].filter(s => fs.existsSync(path.join(ROOT, "en/brand", `${s}.html`))));
 
 const PUBLISHER = {
   "@type": "Organization",
@@ -271,6 +275,7 @@ function pageHtml(brand) {
   return shell({
     title, desc, canonical, ogImage, ogType: "article", robots, prefix: "../", active: "ganada",
     jsonLd: jsonLd(brand, faq, dates, url), bodyHtml, bodyClass: "brand-page",
+    alternates: EN_SLUGS.has(slug) && robots === "index,follow" && canonical === url ? [{ hreflang: "ko", href: url }, { hreflang: "en", href: `${ORIGIN}/en/brand/${encodeURIComponent(slug)}.html` }, { hreflang: "x-default", href: url }] : [],
   });
 }
 

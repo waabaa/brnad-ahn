@@ -25,6 +25,7 @@ import { tile, tiles, nameList, nameItem, oneLine, brandHref, assetHref, logoImg
 import { COLLECTIONS, collectionsOf, publishedCollections } from "./lib/collections.mjs";
 import { publishedGroups } from "./lib/groups.mjs";
 import { loadArticles, loadTranslations, referencedSlugs } from "./lib/magazine.mjs";
+import { loadEnBrands } from "./lib/brand-en.mjs";
 import { historyTeaser, HISTORY_PATH } from "./lib/brand-history.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -769,6 +770,16 @@ for (let i = 0; i < brandEntries.length; i += CHUNK) {
   writeIfChanged(path.join(ROOT, "sitemap-priority.xml"), urlset(entries));
   files.push("sitemap-priority.xml");
 }
+// 영문판 사이트맵 — 번역이 저장되고 페이지가 만들어진 것만. lastmod 는 번역일이라 하루 20곳씩 늘어나는 것이 그대로 보인다.
+{
+  const en = [...loadEnBrands(ROOT).values()].filter(t => fs.existsSync(path.join(ROOT, "en/brand", `${t.slug}.html`)));
+  if (en.length) {
+    const last = en.map(t => t.translatedAt).sort().pop();
+    const entries = [[`${ORIGIN}/en/`, last], [`${ORIGIN}/en/brand/`, last], ...en.sort((a, b) => a.slug.localeCompare(b.slug)).map(t => [`${ORIGIN}/en/brand/${encodeURIComponent(t.slug)}.html`, t.translatedAt])];
+    writeIfChanged(path.join(ROOT, "sitemap-en.xml"), urlset(entries));
+    files.push("sitemap-en.xml");
+  }
+}
 for (const stale of fs.readdirSync(ROOT).filter(f => /^sitemap-brands-\d+\.xml$/.test(f))) if (!files.includes(stale)) fs.unlinkSync(path.join(ROOT, stale));
 writeIfChanged(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map(f => `  <sitemap><loc>${ORIGIN}/${f}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`);
 console.log(`sitemap.xml: ${files.length} files, ${hubEntries.length} hubs + ${brandEntries.length} brands (noindex ${total - indexable.length} excluded)`);
@@ -821,6 +832,7 @@ if (fs.existsSync(path.join(ROOT, "rss.xml"))) fs.unlinkSync(path.join(ROOT, "rs
     ...countryDrafts.map(({ c, slug, arr }) => `- [${c}](${ORIGIN}/country/${slug}.html): ${arr.length}개 브랜드`),
     "",
     ...(ARTICLES.length ? ["## 아틀라스 매거진", ...ARTICLES.map(a => `- [${a.title}](${ORIGIN}/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
+    ...(() => { const en = [...loadEnBrands(ROOT).values()].filter(t => fs.existsSync(path.join(ROOT, "en/brand", `${t.slug}.html`))); return en.length ? ["## Korean brands in English", `- [Korean brands](${ORIGIN}/en/brand/): ${en.length} brands of Korean origin, translated from the Korean entries (added daily)`, ""] : []; })(),
     ...(ARTICLES_EN.length ? ["## Atlas Magazine (English)", ...ARTICLES_EN.map(a => `- [${a.title}](${ORIGIN}/en/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
     "## 주요 브랜드",
     ...top.map(b => `- [${displayName(b)}](${ORIGIN}/brand/${encodeURIComponent(urlSlugOf(b))}.html): ${String(b.definition || b.summary || "").replace(/\s+/g, " ").slice(0, 120)}`),

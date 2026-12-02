@@ -46,7 +46,7 @@ echo "[3/5] 소스 미러"
 REMOTE_N="$($SSH "$SSH_TARGET" 'ls ~/brandatlas-src/content/magazine/*.md 2>/dev/null | wc -l')"
 EXTRA=(--exclude='content/magazine/')
 if [ "$REMOTE_N" -eq 0 ]; then EXTRA=(); echo "  서버 원고 없음 — 로컬 원고로 첫 시딩"; fi
-EXTRA+=(--exclude='content/brands/')   # 주간 수록 레코드는 서버가 만든다(로컬은 받아 가기만)
+EXTRA+=(--exclude='content/brands/' --exclude='content/brands-en/')   # 주간 수록 레코드는 서버가 만든다(로컬은 받아 가기만)
 rsync -az --delete -e "$SSH" \
   --exclude='.playwright-mcp/' --exclude='.playwright-cli/' --exclude='scratchpad/' --exclude='source-imports/' \
   --exclude='archive/' --exclude='300-brands/' --exclude='*.bak' --exclude='*.bak.*' --exclude='*.bak-*' --exclude='content/magazine/drafts/' \
@@ -116,8 +116,27 @@ OnCalendar=*-*-* 22,23,00,01,02,03,04:00,30:00
 [Install]
 WantedBy=timers.target
 U
+cat > $D/brandatlas-translate.service <<U
+[Unit]
+Description=brand-atlas 브랜드 영문판 일일 번역(한국 기원 20곳)
+[Service]
+Type=oneshot
+ExecStart=/home/developer/brandatlas-src/scripts/server/translate-en-job.sh
+StandardOutput=append:/home/developer/brandatlas-logs/translate-en.log
+StandardError=append:/home/developer/brandatlas-logs/translate-en.log
+TimeoutStartSec=7200
+U
+cat > $D/brandatlas-translate.timer <<U
+[Unit]
+Description=brand-atlas 브랜드 영문판 일일 번역 매일 06:30
+[Timer]
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+[Install]
+WantedBy=timers.target
+U
 systemctl --user daemon-reload
-systemctl --user enable --now brandatlas-intake.timer >/dev/null 2>&1
+systemctl --user enable --now brandatlas-intake.timer brandatlas-translate.timer >/dev/null 2>&1
 # 매거진은 주 1회(주간 리프레시 안에서) + 어드민 버튼 즉시 — 예전 매일 타이머는 끈다(2026-09-14).
 systemctl --user disable --now brandatlas-magazine.timer >/dev/null 2>&1 || true; rm -f $D/brandatlas-magazine.timer
 systemctl --user daemon-reload

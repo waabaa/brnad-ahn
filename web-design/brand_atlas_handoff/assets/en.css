@@ -1,0 +1,8 @@
+/* 영문판(en/) 전용 보강 — 연표 목록. 나머지는 styles.css 를 그대로 쓴다. */
+.en-timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line,#e5e7eb)}
+.en-timeline li{display:grid;grid-template-columns:4.5rem 1fr;gap:16px;padding:12px 0 12px 16px;position:relative}
+.en-timeline li::before{content:"";position:absolute;left:-5px;top:20px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+.en-timeline b{font-variant-numeric:tabular-nums}
+.en-timeline span{line-height:1.65;max-width:68ch}
+.brand-main .prose p{line-height:1.7;max-width:68ch}
+@media (max-width:600px){.en-timeline li{grid-template-columns:3.5rem 1fr;gap:12px}}
