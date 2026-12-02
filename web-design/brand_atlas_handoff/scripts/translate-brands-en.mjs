@@ -10,7 +10,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { koreanName, latinName, urlSlugOf } from "./lib/brand-seo.mjs";
-import { makeSandbox, orderedTargets, sourceHash, verifyBrandTranslation, enPath, EN_DIR } from "./lib/brand-en.mjs";
+import { makeSandbox, orderedTargets, loadEnDemand, sourceHash, verifyBrandTranslation, enPath, EN_DIR } from "./lib/brand-en.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -24,7 +24,7 @@ const LEDGER = path.join(ROOT, "reports/brand-en-ledger.json");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/brand-atlas.json"), "utf8"));
 const sandbox = makeSandbox(ROOT, DATA);
 const ledger = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, "utf8")) : { rejected: {} };
-const targets = orderedTargets(DATA.allBrands, sandbox);
+const targets = orderedTargets(DATA.allBrands, sandbox, loadEnDemand(ROOT));
 const todo = targets.filter(t => (!ONLY || ONLY.has(t.slug)) && !fs.existsSync(enPath(ROOT, t.slug))).slice(0, LIMIT);
 console.log(`영문화 대상 ${targets.length}곳 중 번역됨 ${targets.filter(t => fs.existsSync(enPath(ROOT, t.slug))).length}곳, 이번 실행 ${todo.length}곳 (engine=${ENGINE})`);
 

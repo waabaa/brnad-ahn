@@ -64,8 +64,25 @@ export function isEnTarget(brand, src) {
   return countryOf(brand) === "한국" && archiveTier(brand) === "core" && sourceChars(src) >= MIN_SOURCE_CHARS;
 }
 
-/** 번역 순서 — 목록 점수 높은 순(사용자가 가장 먼저 만나는 브랜드부터). */
-export function orderedTargets(brands, sandbox) {
+/** 영어권 수요 조사 결과(scripts/en-demand.mjs → data/en-demand.json). 없으면 빈 객체. */
+export function loadEnDemand(root) {
+  try { return JSON.parse(fs.readFileSync(path.join(root, "data/en-demand.json"), "utf8")).brands || {}; } catch { return {}; }
+}
+
+// 번역 순서(2026-12-02 사용자 결정): ① 영문 위키백과 문서가 없고 영어권 검색 제안어가 있는 브랜드(제안어 많은 순)
+// ② 영문 문서가 있는 브랜드(영문 조회수 순) ③ 나머지. 같은 묶음 안에서는 목록 점수 순.
+// 제안어 중 소비자 검색(제품·매장·구매)만 센다 — 주가·법인명·사전 뜻풀이는 영문 브랜드 소개 글의 수요가 아니다.
+const NON_CONSUMER = /\b(stock|share price|ticker|co\.?( ltd)?\.?$|co\.? ?ltd|inc\.?$|corp(oration)?\.?$|linkedin|logo|annual report|investor|address|careers|jobs|internships|email|meaning|definition|synonym|in (english|spanish)|holdings|limited|llc|sdn bhd|pvt)\b/i;
+export const consumerSuggest = (d) => (d && !d.ambiguous && d.suggest || []).filter(s => !NON_CONSUMER.test(s));
+function demandRank(d) {
+  if (!d) return [2, 0];
+  const n = consumerSuggest(d).length;
+  if (!d.enTitle) return n ? [0, n] : [2, 0];
+  return [1, d.enViews || 0];
+}
+
+/** 번역 순서 — demand(loadEnDemand)가 있으면 위 순서, 없으면 목록 점수 높은 순. */
+export function orderedTargets(brands, sandbox, demand = {}) {
   const seen = new Set();
   const out = [];
   for (const b of brands) {
@@ -73,9 +90,9 @@ export function orderedTargets(brands, sandbox) {
     if (seen.has(slug)) continue;
     seen.add(slug);
     const src = sourceOf(b, sandbox);
-    if (isEnTarget(b, src)) out.push({ brand: b, slug, src });
+    if (isEnTarget(b, src)) out.push({ brand: b, slug, src, rank: demandRank(demand[slug]) });
   }
-  return out.sort((a, b) => listingScore(b.brand) - listingScore(a.brand) || a.slug.localeCompare(b.slug));
+  return out.sort((a, b) => a.rank[0] - b.rank[0] || b.rank[1] - a.rank[1] || listingScore(b.brand) - listingScore(a.brand) || a.slug.localeCompare(b.slug));
 }
 
 const HANGUL = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
