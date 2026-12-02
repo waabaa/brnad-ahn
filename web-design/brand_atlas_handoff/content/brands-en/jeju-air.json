@@ -1,0 +1,47 @@
+{
+ "slug": "jeju-air",
+ "nameKo": "제주항공",
+ "nameEn": "Jeju Air",
+ "sourceHash": "a44cb6d135d7",
+ "translatedAt": "2026-12-02",
+ "engine": "gateway",
+ "lead": "Jeju Air is an airline affiliated with Aekyung Group. Established in 2005, it is the first and largest low-cost carrier (LCC) in South Korea.",
+ "industry": "Travel & Hospitality",
+ "sections": {
+  "overview": "Jeju Air is a first-generation South Korean low-cost carrier, founded in 2005 with joint investment from Aekyung Group and Jeju Special Self-Governing Province. It started with the domestic Gimpo–Jeju route, entered international service in 2008 with the introduction of the Boeing 737-800, and broadened its capital base through its listing on the KOSPI market in 2015. Its parent company is AK Holdings, the holding company of Aekyung Group. In 2024 it recorded consolidated revenue of 1.9358 trillion won, the largest since its founding, making it a leading domestic LCC.",
+  "origin": "In the early 2000s, Jeju Province pushed to establish a regional airline to secure mobility for its residents and to promote tourism. It joined forces with Aekyung Group, whose founding family comes from Jeju, and a public-private joint venture was launched in January 2005. The initial capital of 40 billion won was shared among Aekyung, Jeju Province, the Korea Development Bank and others. The first turning point came in 2008, when the introduction of the Boeing 737-800 and the start of international service carried it from a domestic regional airline to a full-fledged LCC. The second turning point was the 2015 KOSPI listing. Using the capital raised through the listing, it expanded its fleet and routes aggressively, adding routes to Japan, Greater China, Southeast Asia and Guam, and established itself as the number one LCC in Korea. It has since continued its expansion phase through a rebranding for its 10th anniversary, recovery from the COVID-19 crisis, and the introduction of next-generation aircraft.",
+  "identity": "Jeju Air's brand value lies in a balance of safety, vitality and reasonable travel. The center of its visual identity is a vivid orange taken from Jeju tangerines, and the i in its English logo is designed in the shape of a flag, conveying welcome and leadership. Blue, a symbol of trust, is added and harmonized with the orange, and the tail fin features a pattern depicting Jeju's stones, wind and island. Its slogans have continued across eras, expressing an enterprising attitude. Its target consists of price-sensitive customers who nonetheless enjoy short overseas trips, namely the \"2030\" generation (people in their twenties and thirties) and family travelers, and its brand voice is friendly and lively.",
+  "products": "Jeju Air mainly operates short- and medium-haul international routes to Japan, Greater China, Vietnam, the Philippines, and Guam and Saipan, along with domestic routes centered on Jeju. Its fares follow the LCC structure, in which a base fare is charged separately from fuel surcharges, airport fees, and ancillary services such as seats, baggage and in-flight meals. Its fleet is built around about 35 Boeing 737-800 aircraft, and it is modernizing by introducing the next-generation Boeing 737-8. It operates its own website and mobile app as its core sales channels.",
+  "current": "Its headquarters is located in Jeju City, but actual operations are run from a base in Gangseo District, Seoul. Its parent is Aekyung Group, and the holding company AK Holdings is the largest shareholder with about 50.4% of shares; the National Pension Service and Jeju Province, among others, are major shareholders. The number of employees has not been disclosed. The fleet totals about 43 aircraft, including passenger and cargo planes. Consolidated revenue in 2024 was 1.9358 trillion won, a record high, but because of the high exchange rate, operating profit came to only 79.9 billion won, about half the previous year's level."
+ },
+ "timeline": [
+  {
+   "year": 2005,
+   "text": "Jeju Air founded. Aekyung Group and Jeju Special Self-Governing Province jointly invested to establish Jeju Air. It was the first private low-cost carrier in Korea."
+  },
+  {
+   "year": 2006,
+   "text": "First domestic flights. Jeju Air began domestic service starting with the Gimpo–Jeju route. It secured passengers with low fares."
+  },
+  {
+   "year": 2008,
+   "text": "Start of international service. Jeju Air began international service starting with the Incheon–Osaka route. It then expanded its routes to short-haul international destinations such as Japan and Southeast Asia."
+  },
+  {
+   "year": 2015,
+   "text": "Listing on the KOSPI market. Jeju Air became the first Korean LCC to list on the KOSPI market."
+  },
+  {
+   "year": 2020,
+   "text": "Management crisis due to COVID-19. As international flights were effectively suspended by COVID-19, Jeju Air suffered a severe drop in revenue and a liquidity crisis. It strengthened its capital through measures such as a rights offering."
+  },
+  {
+   "year": 2024,
+   "text": "Muan Airport passenger plane accident. In December 2024, a Jeju Air passenger plane had an accident while landing at Muan International Airport, causing many casualties. Public discussion of the aviation safety management system followed."
+  }
+ ],
+ "allowNumbers": [
+  "40",
+  "19358"
+ ]
+}

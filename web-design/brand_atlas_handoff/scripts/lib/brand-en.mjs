@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
-import { countryOf, urlSlugOf, ORIGIN } from "./brand-seo.mjs";
+import { countryOf, urlSlugOf, bodyTextLength, THIN_THRESHOLD, ORIGIN } from "./brand-seo.mjs";
 import { archiveTier, listingScore } from "./archive.mjs";
 import { dedupeSegments } from "./brand-render.mjs";
 import { numberDiff } from "./magazine.mjs";
@@ -59,9 +59,10 @@ export function sourceOf(brand, sandbox) {
 export const sourceChars = (src) => src.lead.length + Object.values(src.sections).join("").length + src.timeline.map(t => t.text).join("").length;
 export const sourceHash = (src) => crypto.createHash("sha1").update(JSON.stringify(src)).digest("hex").slice(0, 12);
 
-/** 영문화 대상인가(한국 기원 + core + 번역할 본문이 충분). */
+/** 영문화 대상인가(한국 기원 + 디렉토리 아님 + 본문 800자 이상). 로고는 묻지 않는다 —
+ * 신라면·빼빼로처럼 본문은 충분한데 로고가 없어 빠지던 곳이 있었다(2026-12-02 사용자 결정). */
 export function isEnTarget(brand, src) {
-  return countryOf(brand) === "한국" && archiveTier(brand) === "core" && sourceChars(src) >= MIN_SOURCE_CHARS;
+  return countryOf(brand) === "한국" && archiveTier(brand) !== "directory" && bodyTextLength(brand) >= THIN_THRESHOLD && sourceChars(src) >= MIN_SOURCE_CHARS;
 }
 
 /** 영어권 수요 조사 결과(scripts/en-demand.mjs → data/en-demand.json). 없으면 빈 객체. */
@@ -74,6 +75,36 @@ export function loadEnDemand(root) {
 // 제안어 중 소비자 검색(제품·매장·구매)만 센다 — 주가·법인명·사전 뜻풀이는 영문 브랜드 소개 글의 수요가 아니다.
 const NON_CONSUMER = /\b(stock|share price|ticker|co\.?( ltd)?\.?$|co\.? ?ltd|inc\.?$|corp(oration)?\.?$|linkedin|logo|annual report|investor|address|careers|jobs|internships|email|meaning|definition|synonym|in (english|spanish)|holdings|limited|llc|sdn bhd|pvt)\b/i;
 export const consumerSuggest = (d) => (d && !d.ambiguous && d.suggest || []).filter(s => !NON_CONSUMER.test(s));
+
+// 영문 페이지 제목에 넣을 검색어(2026-12-02): 영어권 제안어의 뒷말(브랜드명 제외) 가운데 번역 본문에 그대로 나오는 것만 쓴다 —
+// 본문이 다루지 않는 말을 제목에 걸면 내용 없는 낚시 제목이 된다. 장소·탐색용 말(korea, usa, near me …)은 뺀다.
+const NAV_MODIFIER = /^(.{1,3}|korea|korean|seoul|usa|uk|brand|korean brand|review|reviews|products?|website|official website|online|store|shop|group|company|family|groups|capital|building|stand|health|ceo|audition|news|logo|history|owner|founder|login|price)$|near me|\b20\d\d\b/i;
+const INDUSTRY_WORD = { fashion: "fashion", sports: "sports & outdoor", home: "lifestyle", beauty: "beauty", retail: "retail", food: "food", health: "healthcare", technology: "tech" };
+export function enTitleKeywords(d, tr, nameEn, max = 2) {
+  const body = [tr.lead, ...Object.values(tr.sections || {}), ...(tr.timeline || []).map(t => t.text)].join("\n").toLowerCase();
+  const low = String(nameEn || "").toLowerCase(), out = [];
+  for (const sug of consumerSuggest(d)) {
+    const mod = sug.toLowerCase().slice(low.length).trim();
+    if (!mod || NAV_MODIFIER.test(mod)) continue;
+    if (!new RegExp(`(^|[^a-z0-9])${mod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?([^a-z0-9]|$)`).test(body)) continue;
+    if (out.some(k => k.includes(mod) || mod.includes(k))) continue;
+    out.push(mod);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+/** 영문 브랜드 페이지 <title>. */
+export function enBrandTitle({ nameEn, nameKo, tr, demand }) {
+  const kind = INDUSTRY_WORD[String(tr.industry || "").toLowerCase().split(/[^a-z]/)[0]];
+  const name = `${nameEn}${nameKo && nameKo !== nameEn ? ` (${nameKo})` : ""}`;
+  const head = `${name} — Korean ${kind ? kind + " " : ""}brand`;
+  for (let n = 2; n >= 0; n--) {
+    const kw = enTitleKeywords(demand, tr, nameEn, n);
+    const t = `${head}: ${[...kw, "history", "logo"].join(", ")} | Brand Atlas`;
+    if (t.length <= 78 || n === 0) return t;
+  }
+}
+
 function demandRank(d) {
   if (!d) return [2, 0];
   const n = consumerSuggest(d).length;

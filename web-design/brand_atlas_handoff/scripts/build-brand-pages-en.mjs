@@ -11,13 +11,14 @@ import { esc, page } from "./lib/page-shell.mjs";
 import { hasLogo } from "./lib/archive.mjs";
 import { assetHref } from "./lib/markup.mjs";
 import { enHeader, enFooter } from "./lib/en-shell.mjs";
-import { loadEnBrands, COUNTRY_EN, enBrandUrl } from "./lib/brand-en.mjs";
+import { loadEnBrands, loadEnDemand, enBrandTitle, COUNTRY_EN, enBrandUrl } from "./lib/brand-en.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/brand-atlas.json"), "utf8"));
 const bySlug = new Map();
 for (const b of DATA.allBrands) { const s = urlSlugOf(b); if (!bySlug.has(s)) bySlug.set(s, b); }
 const OUT = path.join(ROOT, "en/brand");
+const DEMAND = loadEnDemand(ROOT);
 const P = "../../";
 const EN_CSS_V = "20261202a";
 const extraHead = `<link rel="stylesheet" href="${P}assets/en.css?v=${EN_CSS_V}">`;
@@ -98,7 +99,7 @@ for (const it of items) {
   const desc = cut(tr.lead, 155);
   const body = `<div class="brand-head"><div class="wrap"><div class="grid"><div class="info"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Korean brands</a> <span>›</span> <b>${esc(nameEn)}</b></nav><h1>${esc(nameEn)}${nameKo && nameKo !== nameEn ? ` <small class="h1-en" lang="ko">${esc(nameKo)}</small>` : ""}</h1><p class="lead">${esc(tr.lead)}</p><div class="meta">${tr.industry ? `<span class="chip">${esc(tr.industry)}</span>` : ""}<span class="chip">${esc(COUNTRY_EN["한국"])}</span></div></div><div class="logo-panel${hasLogo(b) ? "" : " is-wordmark"}">${logoOf(it, { eager: true })}</div></div></div></div><div class="wrap brand-body"><div class="brand-main" id="brandPage">${sections.join("")}${related}</div><aside class="aside">${facts}${toc}</aside></div>`;
   const ogImage = hasLogo(b) ? `${ORIGIN}/${String(b.logo).replace(/^\.?\//, "")}` : undefined;
-  const html = page({ title: `${nameEn}${nameKo && nameKo !== nameEn ? ` (${nameKo})` : ""} — brand story and identity | Brand Atlas`, desc, canonical: enBrandUrl(it.slug), bodyHtml: body, jsonLd: jsonLd(it, desc), ogImage, extraHead, prefix: P, lang: "en", alternates: alternates(it), headerHtml: enHeader(P, koUrl(it), "brands"), footerHtml: enFooter(P) });
+  const html = page({ title: enBrandTitle({ nameEn, nameKo, tr, demand: DEMAND[it.slug] }), desc, canonical: enBrandUrl(it.slug), bodyHtml: body, jsonLd: jsonLd(it, desc), ogImage, extraHead, prefix: P, lang: "en", alternates: alternates(it), headerHtml: enHeader(P, koUrl(it), "brands"), footerHtml: enFooter(P) });
   if (writeIfChanged(path.join(OUT, `${it.slug}.html`), html)) written.push(it.slug);
 }
 

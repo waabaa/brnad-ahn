@@ -7,8 +7,8 @@
 //   gateway: 서버(LLM_GATEWAY_URL·LLM_GATEWAY_KEY, 하루 한도는 게이트웨이가 관리) | claude: 로컬 `claude -p --model opus`(서버 키 발급 전 시험·시드용)
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { ask, parseJson } from "./lib/llm.mjs";
 import { koreanName, latinName, urlSlugOf } from "./lib/brand-seo.mjs";
 import { makeSandbox, orderedTargets, loadEnDemand, sourceHash, verifyBrandTranslation, enPath, EN_DIR } from "./lib/brand-en.mjs";
 
@@ -18,7 +18,6 @@ const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[
 const LIMIT = Number(opt("limit", 20)), ENGINE = opt("engine", process.env.LLM_GATEWAY_KEY ? "gateway" : "claude");
 const ONLY = opt("only", "") ? new Set(opt("only", "").split(",")) : null, DRY = argv.includes("--dry");
 const CONC = ENGINE === "claude" ? 3 : 1;
-const GW = process.env.LLM_GATEWAY_URL || "http://127.0.0.1:5055/v1/generate", GW_KEY = process.env.LLM_GATEWAY_KEY || "";
 const LEDGER = path.join(ROOT, "reports/brand-en-ledger.json");
 
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/brand-atlas.json"), "utf8"));
@@ -52,38 +51,11 @@ ${JSON.stringify({ lead: t.src.lead, industry: t.src.industry, sections: t.src.s
 ${feedback ? `\nYour previous answer failed verification. Fix exactly these problems and return the full JSON again:\n- ${feedback.join("\n- ")}\n` : ""}`;
 }
 
-async function viaGateway(prompt) {
-  for (let i = 0; i < 3; i++) {
-    try {
-      const res = await fetch(GW, { method: "POST", headers: { Authorization: `Bearer ${GW_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ provider: "claude", prompt, fallback: false, timeout_ms: 300000, max_tokens: 8000 }), signal: AbortSignal.timeout(310000) });
-      const j = await res.json().catch(() => null);
-      if (j?.ok && j.content) return String(j.content);
-      const err = j?.error;
-      // 한도(429)는 기다리지 않는다 — 재시도 루프 없이 이번 실행을 접고 다음 날 이어 간다(게이트웨이 세션 요청 2026-12-02).
-      if (err?.code === "rate_limit") { console.warn(`  게이트웨이 한도(${err.limit_scope || "?"}) — 이번 실행 중단`); return null; }
-      if (err) console.warn(`  게이트웨이 오류: ${JSON.stringify(err).slice(0, 160)}`);
-    } catch (e) { console.warn(`  게이트웨이 연결 실패(${e.message})`); }
-    await new Promise(r => setTimeout(r, 8000 * (i + 1)));
-  }
-  return "";
-}
-
-function viaClaude(prompt) {
-  return new Promise((resolve) => {
-    const p = spawn("claude", ["-p", "--model", "opus"], { stdio: ["pipe", "pipe", "pipe"] });
-    let out = ""; p.stdout.on("data", d => out += d); p.stderr.on("data", () => {});
-    const timer = setTimeout(() => { p.kill(); resolve(""); }, 420000);
-    p.on("close", () => { clearTimeout(timer); resolve(out); });
-    p.stdin.end(prompt);
-  });
-}
-
-const parseJson = (s) => { const a = s.indexOf("{"), b = s.lastIndexOf("}"); if (a < 0 || b <= a) return null; try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; } };
 let stop = false;
 async function translate(t) {
   let feedback = null, tr = null, errors = [];
   for (let attempt = 0; attempt < 2; attempt++) {
-    const raw = ENGINE === "gateway" ? await viaGateway(promptFor(t, feedback)) : await viaClaude(promptFor(t, feedback));
+    const raw = await ask(ENGINE, promptFor(t, feedback));
     if (raw === null) { stop = true; return "limit"; }
     tr = parseJson(raw);
     errors = tr ? verifyBrandTranslation(t.src, tr) : ["JSON 파싱 실패"];

@@ -1,0 +1,59 @@
+{
+ "slug": "yuhan",
+ "nameKo": "유한양행",
+ "nameEn": "Yuhan Corporation",
+ "sourceHash": "c5163f1c86c0",
+ "translatedAt": "2026-12-02",
+ "engine": "gateway",
+ "lead": "Yuhan Corporation is a leading long-established Korean pharmaceutical company, founded in 1926 by Yu Il-han.",
+ "industry": "Healthcare & Pharmaceuticals",
+ "sections": {
+  "overview": "Yuhan Corporation is a leading Korean pharmaceutical company, founded in Seoul in 1926 by Dr. Yu Il-han. Beginning with Antipuramin, the first domestically produced medicine, in 1933, it has built its pharmaceutical business over about 90 years. In 2024 it became the first Korean drugmaker to pass 2 trillion won in annual revenue, recording 2.0677 trillion won. Its most distinctive feature is that Rekraja (lazertinib), a lung cancer drug it developed in-house, became the first Korean anticancer drug to receive U.S. FDA approval, bringing the company onto the global stage.",
+  "origin": "Yuhan Corporation began in 1926. Dr. Yu Il-han, who had established himself as a businessman in the United States, returned to Korea and founded the company that year in Jongno, Seoul. He named it by combining his own name, Yuhan, with yanghaeng, a term conveying a connection to the wider world. At first the company imported American medicines, but in 1933, with the help of his wife, Mrs. Ho Mi-ri, it developed the analgesic and anti-inflammatory Antipuramin in-house, turning toward a domestic pharmaceutical business. In 1936 it set up a production plant and a pharmaceutical research institute in Sosa, Bucheon, Gyeonggi, and converted to a joint-stock company; it also established overseas branches in places such as Manchuria and Vietnam. Dr. Yu introduced an employee shareholding system and a public offering of shares, and at his death gave most of his assets back to society, establishing a professional-manager system and a public-interest foundation structure. This decision became the identity of Yuhan Corporation that continues to this day.",
+  "identity": "The core values of Yuhan Corporation are honesty and social contribution. Its symbol, the Beodeulpyo (willow mark) logo, was a gift from the independence activist Dr. Seo Jae-pil, who drew on the founder's surname (Yu, meaning willow). It carries the meaning of a willow that keeps growing lushly through wind and rain, urging the founder to achieve great things for the nation and its people. First used when the company was founded in 1926, it has never changed since and stands as a symbol of trust. Its target audience is broad, from general consumers to medical professionals, and its voice is plain and honest, stressing trust without exaggeration.",
+  "products": "Its representative product is the analgesic and anti-inflammatory Antipuramin, which has sold continuously since its launch in 1933 and recorded the highest sales among over-the-counter drugs in 2024. The multivitamin Ppikomssi is a long-selling product that was relaunched in 1987 with a substantially higher vitamin C content, and it has expanded into lines such as Jeong, Ibe Jeong and Paweo Jeong. The core of its prescription drugs is the lung cancer drug Rekraja. Antipuramin and Ppikomssi are priced at popular levels and easily bought at pharmacies, while Rekraja is distributed as a high-priced, prescription-based anticancer drug.",
+  "current": "The headquarters is in Dongjak District, Seoul, and the CEO is President Jo Uk-je. Revenue in 2024 was 2.0677 trillion won, the first time a Korean drugmaker passed 2 trillion won, and operating profit and net profit also rose sharply. Rekraja is at the center of this growth. Its combination therapy with Janssen's anticancer drug amivantamab received U.S. FDA approval in 2024, and in 2025 a combination subcutaneous formulation also received FDA approval, widening the market to the United States, Europe, Japan, China and elsewhere. Cumulative technology export revenue has reached about 300 million dollars."
+ },
+ "timeline": [
+  {
+   "year": 1926,
+   "text": "Yu Il-han founds Yuhan Corporation. The independence activist Yu Il-han founded the pharmaceutical company Yuhan Corporation in Seoul."
+  },
+  {
+   "year": 1933,
+   "text": "Antipuramin launched. The company launched the anti-inflammatory analgesic ointment Antipuramin, which went on to remain a representative product for a long time."
+  },
+  {
+   "year": 1936,
+   "text": "Conversion to a joint-stock company. Yuhan Corporation is known to have converted to a joint-stock company."
+  },
+  {
+   "year": 1962,
+   "text": "Listing on the stock market. Yuhan Corporation is known to have listed on the stock market as one of Korea's early listed companies."
+  },
+  {
+   "year": 1969,
+   "text": "Yu Il-han hands management to a professional manager. Yu Il-han is widely known to have retired and handed management to a professional manager rather than to his son."
+  },
+  {
+   "year": 1971,
+   "text": "Yu Il-han dies, assets returned to society. Yu Il-han died, and through his will he is widely known to have donated most of his shares to institutions such as the Yuhan Foundation and Yuhan Academy."
+  },
+  {
+   "year": 1990,
+   "text": "Investment in new drug R&D expanded. Beyond selling generic and imported medicines, the company is known to have increased its investment in in-house new drug research and development."
+  },
+  {
+   "year": 2018,
+   "text": "Lung cancer drug technology exported to Janssen. Yuhan Corporation is known to have exported a lung cancer drug candidate under development to the multinational pharmaceutical company Janssen Biotech."
+  },
+  {
+   "year": 2021,
+   "text": "Rekraja (lazertinib) approved in Korea. A lung cancer treatment that Yuhan Corporation took part in developing is known to have received domestic approval."
+  }
+ ],
+ "allowNumbers": [
+  "20677",
+  "300"
+ ]
+}

@@ -46,7 +46,7 @@ echo "[3/5] 소스 미러"
 REMOTE_N="$($SSH "$SSH_TARGET" 'ls ~/brandatlas-src/content/magazine/*.md 2>/dev/null | wc -l')"
 EXTRA=(--exclude='content/magazine/')
 if [ "$REMOTE_N" -eq 0 ]; then EXTRA=(); echo "  서버 원고 없음 — 로컬 원고로 첫 시딩"; fi
-EXTRA+=(--exclude='content/brands/' --exclude='content/brands-en/')   # 주간 수록 레코드는 서버가 만든다(로컬은 받아 가기만)
+EXTRA+=(--exclude='content/brands/' --exclude='content/brands-en/' --exclude='content/brand-enrich/')   # 주간 수록 레코드는 서버가 만든다(로컬은 받아 가기만)
 rsync -az --delete -e "$SSH" \
   --exclude='.playwright-mcp/' --exclude='.playwright-cli/' --exclude='scratchpad/' --exclude='source-imports/' \
   --exclude='archive/' --exclude='300-brands/' --exclude='*.bak' --exclude='*.bak.*' --exclude='*.bak-*' --exclude='content/magazine/drafts/' \

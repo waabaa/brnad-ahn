@@ -1,4 +1,4 @@
-// 영문판 번역 순서의 근거 — 영문화 대상(한국 기원 core)마다 ① 영문 위키백과 문서가 있는가 ② 영어권에서 얼마나 찾는가.
+// 영문판 번역·본문 보강 순서의 근거 — 한국 기원 브랜드마다 ① 영문 위키백과 문서가 있는가 ② 영어권에서 얼마나 찾는가.
 //
 // ① 위키데이터 sitelinks(QID 확정분). QID가 없으면 원어 표기와 제목이 정확히 같은 영문 문서가 있는지만 본다(순서 결정용 — 본문·sameAs에는 쓰지 않는다).
 // ② 구글 자동완성(hl=en, gl=us): 브랜드명으로 시작하는 제안어 수와 제안어 목록. 구글은 일반 검색량 API가 없어 공개된 대리 지표를 쓴다.
@@ -9,8 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { latinName } from "./lib/brand-seo.mjs";
-import { makeSandbox, orderedTargets } from "./lib/brand-en.mjs";
+import { latinName, urlSlugOf, countryOf } from "./lib/brand-seo.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data/en-demand.json");
@@ -30,12 +29,14 @@ async function getJson(url, headers = {}) {
 }
 
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/brand-atlas.json"), "utf8"));
-const targets = orderedTargets(DATA.allBrands, makeSandbox(ROOT, DATA));
+const seen = new Set();
+const targets = DATA.allBrands.filter(b => countryOf(b) === "한국" && !seen.has(urlSlugOf(b)) && seen.add(urlSlugOf(b))).map(brand => ({ brand, slug: urlSlugOf(brand) }));
 const prev = !REFRESH && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")).brands : {};
 const out = {};
 for (const t of targets) out[t.slug] = prev[t.slug] || { name: latinName(t.brand) || "", qid: t.brand.entityLinks?.wikidata || null };
 // 영어·외국어에서 다른 뜻으로 더 많이 쓰이는 이름 — 제안어가 브랜드를 가리키지 않는다(육안 확인 2026-12-02).
-const AMBIGUOUS = new Set(["handsome", "andar", "daesang", "socar", "vatech", "zalman", "cyon", "kurly", "news1", "hite", "hansot", "wisely", "sajo"]);
+const AMBIGUOUS = new Set(["handsome", "andar", "daesang", "socar", "vatech", "zalman", "cyon", "kurly", "news1", "hite", "hansot", "wisely", "sajo",
+  "clio", "cu", "oci", "hmm", "tbc", "orion", "morning-glory", "apr", "hy", "sbs", "sisa-in", "central-city"]);
 for (const t of targets) if (AMBIGUOUS.has(t.slug)) out[t.slug].ambiguous = true;
 const todo = targets.filter(t => !prev[t.slug]);
 console.log(`대상 ${targets.length}곳, 새로 조회 ${todo.length}곳`);

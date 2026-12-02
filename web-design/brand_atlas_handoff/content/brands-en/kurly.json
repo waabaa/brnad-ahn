@@ -1,0 +1,51 @@
+{
+ "slug": "kurly",
+ "nameKo": "컬리",
+ "nameEn": "Kurly",
+ "sourceHash": "2e15d7c5bce8",
+ "translatedAt": "2026-12-02",
+ "engine": "gateway",
+ "lead": "Kurly is a South Korean online fresh-food company that operates Market Kurly and pioneered the dawn delivery service 'Saebyeol Delivery'.",
+ "industry": "Retail & Commerce",
+ "sections": {
+  "overview": "Kurly Inc. was founded by Kim Slah in 2014 as 'The Farmers'. It launched the online grocery service Market Kurly in 2015 and rebranded as 'Kurly' in 2018.",
+  "origin": "After its founding in 2014, growing demand for dawn delivery drove rapid growth in transaction volume and revenue, which reached the trillion-won scale. In 2022 it passed the preliminary review for listing on the KOSPI market, but it postponed the listing because market conditions had worsened and focused on improving profitability. It later prepared to try an IPO again, and in 2025 it secured a strategic investment from Naver through a third-party allotment rights offering of about 33 billion won.",
+  "identity": "It opened Korea's dawn delivery market with 'Saebyeol Delivery', which delivers orders placed before 11 p.m. by 7 a.m. the next day via cold chain. In 2021 it grew into a unicorn with a corporate valuation exceeding 1 billion dollars.",
+  "products": "Its core service is Market Kurly, which selects food products through direct purchasing and sells them, supplying eco-friendly ingredients, processed foods and household goods through dawn delivery (Saebyeol Delivery). It runs Beauty Kurly separately as a specialist cosmetics curation service, offering personalized recommendations based on a beauty profile. It also has its own simple payment service, Kurly Pay.",
+  "people": "Founder: Kim Slah; Governance: External financial investors such as private equity funds participated as major shareholders, diluting the founder's stake to a single-digit level, and Naver joined as a strategic investor; Management: CEO Kim Slah (in office since the company's founding in 2014).",
+  "current": "The company recorded operating losses in both 2022 and 2023 (an operating loss of about 143.6 billion won in 2023), but in 2024 it posted its first annual operating profit of 13.1 billion won, returning to profitability. Revenue stayed at the 2 trillion won level (about 2.0774 trillion won in 2023), and transaction volume also rose to a record high. It is regarded as a rare case of improved profitability in the e-commerce industry."
+ },
+ "timeline": [
+  {
+   "year": 2014,
+   "text": "Kurly incorporated. CEO Kim Slah founded Kurly Co., Ltd. The company went through a preparation stage to flesh out its business model of dawn delivery of fresh food."
+  },
+  {
+   "year": 2015,
+   "text": "Market Kurly dawn delivery begins. It officially launched the Market Kurly service and started dawn delivery (Saebyeol Delivery) for the first time in Korea. It sold premium fresh food mainly in the Seoul metropolitan area."
+  },
+  {
+   "year": 2019,
+   "text": "Large-scale investment secured. It attracted a large investment from overseas venture investors including Sequoia Capital, raising its corporate valuation. It put the funds into expanding logistics centers and delivery areas."
+  },
+  {
+   "year": 2021,
+   "text": "Nationwide delivery and listing push. It extended dawn delivery areas beyond the Seoul metropolitan area and formally pursued a listing on the US Nasdaq. Its corporate valuation was assessed at the level of several trillion won."
+  },
+  {
+   "year": 2022,
+   "text": "Nasdaq listing plan withdrawn. Because of worsening market conditions, it withdrew its Nasdaq listing plan and moved to improve cost efficiency with the aim of returning to profitability."
+  },
+  {
+   "year": 2023,
+   "text": "First profit since launch. An announcement stated that it had achieved an operating profit for the first time since its launch and had stabilized its business structure."
+  }
+ ],
+ "allowNumbers": [
+  "33",
+  "1436",
+  "131",
+  "20774",
+  "1"
+ ]
+}

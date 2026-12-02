@@ -1,0 +1,47 @@
+{
+ "slug": "lotteria",
+ "nameKo": "롯데리아",
+ "nameEn": "Lotteria",
+ "sourceHash": "11de8d13dbdb",
+ "translatedAt": "2026-12-02",
+ "engine": "gateway",
+ "lead": "Lotteria is Korea's top burger franchise, operated by Lotte GRS, a Lotte Group affiliate, and it entered Korea in 1979.",
+ "industry": "Food & Beverage",
+ "sections": {
+  "overview": "Lotteria launched as Korea's first hamburger franchise when it opened its first store in Sogong-dong, Seoul, on October 25, 1979. It established itself quickly at a time when the very idea of eating out was unfamiliar. It then passed through two turning points: the introduction of the Bulgogi Burger in 1992, which set its course toward Korean-style menu items, and a rebranding in 2024, its first in 12 years, which presents the brand as a K-burger. In 2024, its operator Lotte GRS recorded sales of 995.4 billion won and ran 1,323 stores in Korea, keeping its position as the leading homegrown burger brand.",
+  "origin": "In the late 1970s, industrialization and urbanization were just beginning to foster a dining-out culture in Korea. Lotte brought in the operating experience of Lotteria Japan and opened its first store in Sogong-dong on October 25, 1979. Sales on opening day were 178,000 won, and within two months monthly sales reached the 30 million won range, which demonstrated the potential of the fast-food market. The first turning point was the 1992 launch of the Bulgogi Burger. This menu item, tailored to Korean tastes, became a steady seller with cumulative sales of more than 1 billion units and established the brand's homegrown identity. The second turning point was the full brand identity overhaul in 2024, the first in 12 years, which introduced a logo reinterpreting Hangul letter components and a new slogan. The brand then expanded, mainly through franchising, to more than 1,300 stores nationwide. After a period of stagnation in the 2010s, it recovered sales at the 1 trillion won level in 2025 and widened its stage to Southeast Asia and the United States.",
+  "identity": "With the message \"Until the day Koreans' fast food becomes the world's best food,\" Lotteria puts familiarity and fun forward as its core values. Its 2024 visual identity applies a bolder, more confident typeface that takes Hangul letter components as its motif, together with the slogan \"Taste the Fun.\" It keeps red but refreshes the look to feel young and trendy. Its target audience spans young people in their teens to thirties as well as families, and its voice is light and popular in tone, playfully expressing Korean sentiments such as \"ppalli-ppalli\" (hurry, hurry). It has cast Lee Byung-hun to broaden its generational reach and to emphasize its image as the national representative of K-burger.",
+  "products": "The lineup consists of burgers, chicken, desserts and sides. Its signature items are the Bulgogi Burger (now Lia Bulgogi), offered since 1992, and the Shrimp Burger (now Lia Shrimp), offered since 1979. Single items cost about 4,800 won and 5,000 won respectively, and a Bulgogi set costs about 7,100 won. It also offers limited premium items such as those using Korean beef (hanu), as well as rice-based products. Its channels extend from directly operated and franchised stores to kiosks, its own app and ordering platform, and delivery, and the share of delivery is growing quickly.",
+  "current": "The operator and parent company is Lotte GRS, a Lotte Holdings affiliate. As of the end of 2024, it had 1,323 stores in Korea, more than 90% of them franchised. Lotte GRS recorded sales of 995.4 billion won and operating profit of 39.1 billion won in 2024. In 2025, its sales were about 1,118.9 billion won, returning it to the 1 trillion won club after 8 years. Lotteria accounts for more than 70% of Lotte GRS's results. Overseas, it is expanding with Vietnam as its base (local sales of 109.8 billion won in 2024), along with a first store in California in the United States and a contract to open stores in Malaysia. Other detailed figures have not been disclosed."
+ },
+ "timeline": [
+  {
+   "year": 1979,
+   "text": "First Lotteria store opens. Lotte Group opened the first Lotteria store in Sogong-dong, Seoul, starting its fast-food business in Korea."
+  },
+  {
+   "year": 1980,
+   "text": "Nationwide franchise network built. It expanded stores into major commercial districts across the country and grew into a leading fast-food chain in Korea."
+  },
+  {
+   "year": 1990,
+   "text": "Localized menu items such as the Bulgogi Burger launched. It developed localized items, including the Bulgogi Burger, tailored to Korean tastes, which set it apart from competing brands."
+  },
+  {
+   "year": 2000,
+   "text": "Entry into overseas markets. It expanded stores into overseas markets such as Vietnam and Indonesia and pursued its overseas expansion."
+  },
+  {
+   "year": 2010,
+   "text": "Competition with global burger brands intensified. Amid intensifying competition from Mom's Touch, McDonald's, Burger King and others, it continued adjusting its store count and renewing its menu."
+  }
+ ],
+ "allowNumbers": [
+  "178000",
+  "4800",
+  "5000",
+  "7100",
+  "30000000",
+  "1118.9"
+ ]
+}
