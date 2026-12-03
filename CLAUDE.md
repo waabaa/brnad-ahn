@@ -264,6 +264,23 @@ Wikidata P571(월·일 정밀도만), 한국어·영문 위키백과 문서 첫 
 - 허브는 대표 포함 3곳 이상일 때만(`MIN_GROUP_BRANDS`). 대표가 다른 그룹 구성원이면 상위 그룹으로 접는다.
 - 서버 주간 리프레시·`common.sh`·로컬 배포가 `assign-groups.mjs`를 컬렉션 편입 뒤에 돌린다(캐시 `reports/wikidata-group-claims.json`).
 
+## 2-j. 지역 특산물·지자체 브랜드 (2026-12-03)
+
+`/region/` · `/en/region/` — 광역 16곳의 도시브랜드(슬로건·로고·캐릭터·공동브랜드)와 지리적표시 174품목(농산·수산·임산)을 국문·영문으로 싣는다.
+
+```
+content/region/source/       공식 원본(농관원 CSV 2종·수품원·산림청) → scripts/import-region-gi.py → gi.json
+content/region/text.json     품목 설명(국·영) — scripts/write-region-text.mjs (없는 id만 생성, 효능 표현·원문에 없는 숫자 기각)
+content/region/provinces.json 지자체 공식 누리집에서 확인한 값 + en 번역. 로고는 images/region/
+content/region/meta.json     updated = sitemap lastmod. 데이터를 바꾸면 같이 올린다
+scripts/build-region.mjs     (build-brand-history 다음, build-seo-extras 앞)
+```
+- 사실은 위 파일 밖으로 나가지 않는다. 근거 없는 칸은 비운다. 건강·효능 표현 금지. 산림청 목록에는 대상지역 열이 없어 품목명 지명으로 광역만 묶고 지역 칸은 싣지 않는다.
+- 로고는 원본 그대로(SVG만 PNG 변환) 출처 링크와 함께 싣는다. 여러 곳이 공공누리 상업적 이용금지 표시지만 사이트에 광고를 붙이지 않을 가능성이 커 게재한다(2026-12-04 사용자). 광고를 붙이게 되면 다시 검토, 지자체 요청이 오면 내린다.
+- 키워드 근거: david.seo(네이버) `{지역} 특산물`·품목명·`{시} 캐릭터`, 구글 자동완성 `{region} famous food/specialty`. '지자체 브랜드' 자체는 월 10회 수준.
+- 시·군(2026-12-04): `/region/city/<slug>.html`·영문 동일 경로. `content/region/cities.json` = `import-city-brands.py <조사폴더> content/region/source/city-list.json`(저장한 공식 페이지에 문구가 없으면 버림) → `translate-city-brands.mjs`. 품목도 확인 항목 2개도 없으면 페이지를 만들지 않고, 품목 없이 항목이 2개면 noindex. 자치구 69곳은 대상 아님. 로고는 컨택트 시트로 육안 검수(제외는 `LOGO_EXCLUDE`).
+- 전남광주통합특별시는 공식 상징 페이지가 준비 중(2026-12-03) — 게시되면 로고·슬로건 교체.
+
 **RSS는 공개하지 않는다(2026-11-17 사용자 지시).** 무단 수집·복제 우려로 `rss.xml`·`<link rel="alternate">`·푸터/홈 링크·llms.txt 항목·검증(AC-D1)을 모두 뺐다. 빌드가 남은 `rss.xml`을 지운다 — 다시 만들지 말 것.
 
 ## 3. 빌드·배포
@@ -280,6 +297,7 @@ node scripts/enrich-founding-dates.mjs      # 탄생일(§2-h)
 node scripts/build-brand-pages.mjs     # 브랜드 페이지 + thin/directory 판정 + 신선도 원장
 node scripts/build-magazine.mjs        # 아틀라스 매거진(공개일이 지난 원고만, 숫자 검증 실패 시 중단)
 node scripts/build-brand-history.mjs   # 브랜드 연대기(/brand-history/)
+node scripts/build-region.mjs          # 지역 특산물·지자체 브랜드(§2-j)
 node scripts/build-seo-extras.mjs      # 허브·홈·가나다·국가·로고월·sitemap·robots·llms.txt·검색 인덱스
 ```
 

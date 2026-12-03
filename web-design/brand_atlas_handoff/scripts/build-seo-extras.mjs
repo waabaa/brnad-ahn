@@ -27,6 +27,7 @@ import { publishedGroups } from "./lib/groups.mjs";
 import { loadArticles, loadTranslations, referencedSlugs } from "./lib/magazine.mjs";
 import { loadEnBrands } from "./lib/brand-en.mjs";
 import { historyTeaser, HISTORY_PATH } from "./lib/brand-history.mjs";
+import { loadRegion, regionUrls } from "./lib/region.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -633,6 +634,9 @@ const koMonthDay = (iso) => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(String(is
   // 매거진 — 브랜드 여러 곳을 한 주제로 엮은 기획 기사(최신 3편).
   const magLogos = (a) => referencedSlugs(a).map(sl => BRAND_BY_SLUG.get(sl)).filter(b => b && hasLogo(b)).slice(0, 5);
   const magTeaser = ARTICLES.length ? `<section class="section mag-teaser"><div class="wrap"><div class="section-head"><h2>아틀라스 매거진</h2><p>브랜드 여러 곳을 나란히 놓고 읽는 기획 기사</p><a class="more" href="${H}magazine/">이번 호 전체 →</a></div><div class="mag-cards">${ARTICLES.slice(0, 3).map(a => `<a class="mag-card" href="${H}magazine/${a.slug}.html"><small>No.${String(a.issue).padStart(2, "0")} · ${esc(a.kicker)}</small><b>${esc(a.title)}</b><p>${esc(a.dek)}</p><span class="logos">${magLogos(a).map(b => `<img src="${assetHref(b.logo, H)}" alt="" loading="lazy" decoding="async">`).join("")}</span></a>`).join("")}</div></div></section>` : "";
+  // 지역 특산물·지자체 브랜드(/region/)
+  const RG = loadRegion(ROOT);
+  const regionTeaser = RG && fs.existsSync(path.join(ROOT, "region/index.html")) ? `<section class="section"><div class="wrap"><div class="section-head"><h2>지역 특산물과 지자체 브랜드</h2><p>지리적표시 ${RG.items.length}품목과 광역 지자체 도시브랜드</p><a class="more" href="${H}region/">지역별 전체 →</a></div><nav class="chips" aria-label="지역별">${RG.provinces.filter(p => p.hasPage).map(p => `<a class="chip" href="${H}region/${p.slug}.html">${esc(p.shortKo)}${p.items.length ? ` <small>${p.items.length}</small>` : ""}</a>`).join("")}</nav></div></section>` : "";
   const featHref = `${H}brand/${encodeURIComponent(urlSlugOf(featured))}.html`;
   const credit = featured.imageCredit ? `<small class="credit">사진: ${esc(featured.imageCredit.artist)} · ${esc(featured.imageCredit.license)} · 위키미디어 커먼즈</small>` : "";
   const featVisual = isPhoto(featured)
@@ -652,6 +656,7 @@ ${bhTeaser}
 ${monthTeaser}
 <section class="section"><div class="wrap"><div class="section-head"><h2>오늘의 브랜드</h2><p>한 브랜드를 골라 깊이 읽어 봅니다</p></div>${feat}</div></section>
 ${magTeaser}
+${regionTeaser}
 <section class="section"><div class="wrap"><div class="section-head"><h2>산업별로 찾기</h2><a class="more" href="${H}pages/industry.html">산업별 전체 →</a></div>${PINNED_STYLE}<div class="cat-grid">${industryGroups.map(([slug, g]) => catCard(slug, g, H)).join("")}</div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><h2>주요 브랜드</h2><p>한글 표기·로고·본문을 모두 갖춘 브랜드 가운데 자료가 풍부한 순</p></div>${tiles(popular, H, { sub: "origin", size: "lg", eagerFirst: true })}<p style="margin-top:18px"><a class="btn ghost" href="${H}pages/bici.html">로고 아카이브 전체 보기</a></p></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><h2>새로 다듬은 브랜드 기록</h2><p>본문을 새로 쓰거나 고친 순서입니다</p></div><div class="recent">${recent.map(b => `<a href="${H}brand/${encodeURIComponent(urlSlugOf(b))}.html">${hasLogo(b) ? `<img src="${assetHref(b.logo, H)}" alt="" loading="lazy" decoding="async">` : `<span class="none"></span>`}<span><b>${esc(displayName(b))}</b><small>${esc(b.industry || "")} · ${esc(koMonthDay(pageDateLedger[urlSlugOf(b)]?.modified))} 업데이트</small></span></a>`).join("")}</div></div></section>
@@ -745,6 +750,8 @@ const hubEntries = [
   ...(ARTICLES_EN.length ? [["/en/magazine/", "en/magazine/index.html"]] : []),
   ...(fs.existsSync(path.join(ROOT, HISTORY_PATH, "index.html")) ? [[`/${HISTORY_PATH}`, `${HISTORY_PATH}index.html`]] : []),
 ].map(([loc, rel]) => [`${ORIGIN}${loc}`, mtime(rel)])
+  // 지역 브랜드 lastmod는 content/region/meta.json 의 갱신일.
+  .concat(regionUrls(ROOT).ko.map(([loc, d]) => [`${ORIGIN}${loc}`, d]))
   // 기사 lastmod는 원고의 공개일·수정일(파일 mtime은 재빌드마다 바뀐다).
   .concat(ARTICLES.map(a => [`${ORIGIN}/magazine/${a.slug}.html`, a.modified || a.date]))
   .concat(ARTICLES_EN.map(a => [`${ORIGIN}/en/magazine/${a.slug}.html`, a.modified || a.date]));
@@ -773,9 +780,10 @@ for (let i = 0; i < brandEntries.length; i += CHUNK) {
 // 영문판 사이트맵 — 번역이 저장되고 페이지가 만들어진 것만. lastmod 는 번역일이라 하루 20곳씩 늘어나는 것이 그대로 보인다.
 {
   const en = [...loadEnBrands(ROOT).values()].filter(t => fs.existsSync(path.join(ROOT, "en/brand", `${t.slug}.html`)));
+  const regionEn = regionUrls(ROOT).en.map(([loc, d]) => [`${ORIGIN}${loc}`, d]);
   if (en.length) {
     const last = en.map(t => t.translatedAt).sort().pop();
-    const entries = [[`${ORIGIN}/en/`, last], [`${ORIGIN}/en/brand/`, last], ...en.sort((a, b) => a.slug.localeCompare(b.slug)).map(t => [`${ORIGIN}/en/brand/${encodeURIComponent(t.slug)}.html`, t.translatedAt])];
+    const entries = [[`${ORIGIN}/en/`, last], [`${ORIGIN}/en/brand/`, last], ...regionEn, ...en.sort((a, b) => a.slug.localeCompare(b.slug)).map(t => [`${ORIGIN}/en/brand/${encodeURIComponent(t.slug)}.html`, t.translatedAt])];
     writeIfChanged(path.join(ROOT, "sitemap-en.xml"), urlset(entries));
     files.push("sitemap-en.xml");
   }
@@ -831,6 +839,7 @@ if (fs.existsSync(path.join(ROOT, "rss.xml"))) fs.unlinkSync(path.join(ROOT, "rs
     "## 기원 국가",
     ...countryDrafts.map(({ c, slug, arr }) => `- [${c}](${ORIGIN}/country/${slug}.html): ${arr.length}개 브랜드`),
     "",
+    ...(regionUrls(ROOT).ko.length ? ["## 지역 특산물·지자체 브랜드", `- [지역 브랜드](${ORIGIN}/region/): 지리적표시 등록 특산물과 광역 지자체 도시브랜드`, `- [Korean regions](${ORIGIN}/en/region/): local specialties and city brands in English`, ""] : []),
     ...(ARTICLES.length ? ["## 아틀라스 매거진", ...ARTICLES.map(a => `- [${a.title}](${ORIGIN}/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
     ...(() => { const en = [...loadEnBrands(ROOT).values()].filter(t => fs.existsSync(path.join(ROOT, "en/brand", `${t.slug}.html`))); return en.length ? ["## Korean brands in English", `- [Korean brands](${ORIGIN}/en/brand/): ${en.length} brands of Korean origin, translated from the Korean entries (added daily)`, ""] : []; })(),
     ...(ARTICLES_EN.length ? ["## Atlas Magazine (English)", ...ARTICLES_EN.map(a => `- [${a.title}](${ORIGIN}/en/magazine/${a.slug}.html): ${a.dek}`), ""] : []),

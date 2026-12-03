@@ -30,6 +30,7 @@ build_site() {
   node scripts/build-magazine-en.mjs &&
   node scripts/build-brand-pages-en.mjs &&
   node scripts/build-brand-history.mjs &&
+  node scripts/build-region.mjs &&
   node scripts/build-seo-extras.mjs | tail -1
 }
 

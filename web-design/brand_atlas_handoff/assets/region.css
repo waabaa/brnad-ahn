@@ -1,0 +1,55 @@
+/* 지역 브랜드(region/, en/region/) 전용 — 나머지는 styles.css */
+.region{padding-bottom:24px}
+.region>.section h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}
+.toc-chips{margin-top:16px}
+.lang-link{margin-top:14px;font-size:14px}
+.lang-link a{text-decoration:underline;text-underline-offset:3px}
+
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.rg-card{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.rg-card:hover{border-color:var(--ink)}
+.rg-card b{font-size:18px}
+.rg-card .slogan{font-weight:600;color:var(--ink-2)}
+.rg-card span{font-size:14px;line-height:1.55}
+.rg-card small{font-size:13px;color:var(--muted)}
+
+.cb{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.cb-logo{margin:0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.cb-logo img{width:100%;height:180px;object-fit:contain}
+.cb-logo figcaption{margin-top:8px;font-size:12px;color:var(--muted)}
+.cb-list{margin:0;grid-column:-2/-1}
+.cb-list>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.cb-list>div:first-child{border-top:0;padding-top:0}
+.cb-list dt{font-size:14px;color:var(--muted)}
+.cb-list dd{margin:0;max-width:68ch}
+.cb-list dd a,.gi-table a{text-decoration:underline;text-underline-offset:3px}
+
+.gi-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:24px 32px}
+.gi{border-top:2px solid var(--ink);padding-top:12px;scroll-margin-top:88px}
+.gi h3{font-size:18px}
+.gi h3 small{font-size:14px;font-weight:500;color:var(--muted)}
+.gi p{margin-top:8px;max-width:68ch}
+.gi dl{margin:12px 0 0;font-size:14px}
+.gi dl>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px;padding:2px 0}
+.gi dt{color:var(--muted)}
+.gi dd{margin:0}
+
+.faq h3{font-size:16px;margin-top:20px}
+.faq h3:first-child{margin-top:0}
+.faq p{margin-top:4px;max-width:68ch}
+
+.table-scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.gi-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+.gi-table th,.gi-table td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+.gi-table thead th{border-top:0;color:var(--muted);font-weight:600}
+.src{margin-top:20px;font-size:13px;color:var(--muted);max-width:80ch}
+
+@media (max-width:767px){
+  .cb{grid-template-columns:minmax(0,1fr)}
+  .cb-list>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+
+.rg-sub{margin:20px 0 8px;font-size:15px;color:var(--ink-2)}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:0 24px}
+.spec li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cb>.cb-list:only-child{grid-column:1/-1}
