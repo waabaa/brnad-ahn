@@ -55,6 +55,11 @@
 
 ---
 
+**본문 보강(`content/brand-enrich/`)은 기존 글을 덮어쓰지 않고 뒤에 덧붙인다**(2026-12-04 사용자 지시, `lib/brand-enrich.mjs`).
+`insight`는 비어 있을 때만 채우고, '위키백과'를 언급한 문장은 뺀다(렌더러가 그 섹션을 통째로 숨긴다). 보강 전 본문은 `sectionsBefore`.
+
+---
+
 ## 2-b. 아카이브 등급 (2026-09-07)
 
 등급은 저장하지 않고 `scripts/lib/archive.mjs`의 `archiveTier()`가 매번 계산한다.

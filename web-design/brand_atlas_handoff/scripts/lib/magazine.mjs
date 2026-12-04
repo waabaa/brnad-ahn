@@ -50,8 +50,7 @@ const plain = (s) => s.replace(/^::(plate|palette)\s.*$/gm, " ").replace(/\]\(br
 /** 브랜드 한 건의 근거 텍스트(본문·팩트·아카이브 값). */
 function evidence(b) {
   const parts = [b.name, b.nameKo, b.nameEn, b.definition, b.summary, b.insight,
-    // 본문 보강(brand-enrich)이 대체한 이전 본문(sectionsBefore)도 근거다 — 원고는 그 글을 보고 썼다.
-    ...[b.sections, b.sectionsBefore].flatMap(x => Object.values(x || {}).map(s => s && s.body)), ...(b.timeline || []).map(t => t && `${t.year} ${t.description || ""}`),
+    ...Object.values(b.sections || {}).map(s => s && s.body), ...(b.timeline || []).map(t => t && `${t.year} ${t.description || ""}`),
     JSON.stringify(b.wikidata || {}), JSON.stringify(b.brandArchive || {})];
   return parts.filter(Boolean).join(" ");
 }
