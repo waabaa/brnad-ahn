@@ -634,9 +634,9 @@ const koMonthDay = (iso) => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(String(is
   // 매거진 — 브랜드 여러 곳을 한 주제로 엮은 기획 기사(최신 3편).
   const magLogos = (a) => referencedSlugs(a).map(sl => BRAND_BY_SLUG.get(sl)).filter(b => b && hasLogo(b)).slice(0, 5);
   const magTeaser = ARTICLES.length ? `<section class="section mag-teaser"><div class="wrap"><div class="section-head"><h2>아틀라스 매거진</h2><p>브랜드 여러 곳을 나란히 놓고 읽는 기획 기사</p><a class="more" href="${H}magazine/">이번 호 전체 →</a></div><div class="mag-cards">${ARTICLES.slice(0, 3).map(a => `<a class="mag-card" href="${H}magazine/${a.slug}.html"><small>No.${String(a.issue).padStart(2, "0")} · ${esc(a.kicker)}</small><b>${esc(a.title)}</b><p>${esc(a.dek)}</p><span class="logos">${magLogos(a).map(b => `<img src="${assetHref(b.logo, H)}" alt="" loading="lazy" decoding="async">`).join("")}</span></a>`).join("")}</div></div></section>` : "";
-  // 지역 특산물·지자체 브랜드(/region/)
+  // 지역 특산물·지자체 브랜드(/지역/)
   const RG = loadRegion(ROOT);
-  const regionTeaser = RG && fs.existsSync(path.join(ROOT, "region/index.html")) ? `<section class="section"><div class="wrap"><div class="section-head"><h2>지역 특산물과 지자체 브랜드</h2><p>지리적표시 ${RG.items.length}품목과 광역 지자체 도시브랜드</p><a class="more" href="${H}region/">지역별 전체 →</a></div><nav class="chips" aria-label="지역별">${RG.provinces.filter(p => p.hasPage).map(p => `<a class="chip" href="${H}region/${p.slug}.html">${esc(p.shortKo)}${p.items.length ? ` <small>${p.items.length}</small>` : ""}</a>`).join("")}</nav></div></section>` : "";
+  const regionTeaser = RG && fs.existsSync(path.join(ROOT, "지역/index.html")) ? `<section class="section"><div class="wrap"><div class="section-head"><h2>지역 특산물과 지자체 브랜드</h2><p>지리적표시 ${RG.items.length}품목과 광역 지자체 도시브랜드</p><a class="more" href="${H}지역/">지역별 전체 →</a></div><nav class="chips" aria-label="지역별">${RG.provinces.filter(p => p.hasPage).map(p => `<a class="chip" href="${H}지역/${p.koSlug}/">${esc(p.shortKo)}${p.items.length ? ` <small>${p.items.length}</small>` : ""}</a>`).join("")}</nav></div></section>` : "";
   const featHref = `${H}brand/${encodeURIComponent(urlSlugOf(featured))}.html`;
   const credit = featured.imageCredit ? `<small class="credit">사진: ${esc(featured.imageCredit.artist)} · ${esc(featured.imageCredit.license)} · 위키미디어 커먼즈</small>` : "";
   const featVisual = isPhoto(featured)
@@ -839,7 +839,7 @@ if (fs.existsSync(path.join(ROOT, "rss.xml"))) fs.unlinkSync(path.join(ROOT, "rs
     "## 기원 국가",
     ...countryDrafts.map(({ c, slug, arr }) => `- [${c}](${ORIGIN}/country/${slug}.html): ${arr.length}개 브랜드`),
     "",
-    ...(regionUrls(ROOT).ko.length ? ["## 지역 특산물·지자체 브랜드", `- [지역 브랜드](${ORIGIN}/region/): 지리적표시 등록 특산물과 광역 지자체 도시브랜드`, `- [Korean regions](${ORIGIN}/en/region/): local specialties and city brands in English`, ""] : []),
+    ...(regionUrls(ROOT).ko.length ? ["## 지역 특산물·지자체 브랜드", `- [지역 브랜드](${ORIGIN}${encodeURI("/지역/")}): 지리적표시 등록 특산물과 광역 지자체 도시브랜드`, `- [Korean regions](${ORIGIN}/en/region/): local specialties and city brands in English`, ""] : []),
     ...(ARTICLES.length ? ["## 아틀라스 매거진", ...ARTICLES.map(a => `- [${a.title}](${ORIGIN}/magazine/${a.slug}.html): ${a.dek}`), ""] : []),
     ...(() => { const en = [...loadEnBrands(ROOT).values()].filter(t => fs.existsSync(path.join(ROOT, "en/brand", `${t.slug}.html`))); return en.length ? ["## Korean brands in English", `- [Korean brands](${ORIGIN}/en/brand/): ${en.length} brands of Korean origin, translated from the Korean entries (added daily)`, ""] : []; })(),
     ...(ARTICLES_EN.length ? ["## Atlas Magazine (English)", ...ARTICLES_EN.map(a => `- [${a.title}](${ORIGIN}/en/magazine/${a.slug}.html): ${a.dek}`), ""] : []),

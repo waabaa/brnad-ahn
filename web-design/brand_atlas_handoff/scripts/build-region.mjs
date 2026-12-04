@@ -1,4 +1,4 @@
-// 지역 브랜드 빌더 — content/region/ → region/*.html, en/region/*.html
+// 지역 브랜드 빌더 — content/region/ → 지역/**/index.html, en/region/*.html
 //
 // 사실은 content/region 밖으로 나가지 않는다: 지리적표시 공식 등록 목록(gi.json), 그 특징 원문을 옮긴 설명(text.json),
 // 광역 지자체 공식 누리집에서 확인한 도시브랜드(provinces.json). 근거가 없는 칸은 만들지 않는다.
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { ORIGIN } from "./lib/brand-seo.mjs";
 import { esc, page, breadcrumbs, collectionJsonLd } from "./lib/page-shell.mjs";
 import { enHeader, enFooter } from "./lib/en-shell.mjs";
-import { loadRegion } from "./lib/region.mjs";
+import { loadRegion, koPath, enPath } from "./lib/region.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = loadRegion(ROOT);
@@ -37,8 +37,8 @@ const byCounty = (list) => {
   return [...map].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "ko"));
 };
 const names = (list, key, n = 4) => list.slice(0, n).map(x => x[key]).filter(Boolean);
-const url = (lang, slug = "") => `${ORIGIN}/${lang === "en" ? "en/" : ""}region/${slug ? `${slug}.html` : ""}`;
-const alternates = (slug) => [{ hreflang: "ko", href: url("ko", slug) }, { hreflang: "en", href: url("en", slug) }, { hreflang: "x-default", href: url("ko", slug) }];
+const url = (lang, p, c) => `${ORIGIN}${lang === "en" ? enPath(p, c) : encodeURI(koPath(p, c))}`;
+const alternates = (p, c) => [{ hreflang: "ko", href: url("ko", p, c) }, { hreflang: "en", href: url("en", p, c) }, { hreflang: "x-default", href: url("ko", p, c) }];
 const extLink = (href, label) => href && /^https?:\/\//.test(href) ? `<a href="${esc(href)}" rel="noopener nofollow" target="_blank">${esc(label)}</a>` : "";
 
 const SOURCES = {
@@ -115,10 +115,10 @@ const faqEn = (p) => {
 const list0 = (county, p) => p.items.find(x => x.county === county)?.countyEn;
 
 // ─── 광역 페이지 ───────────────────────────────────────────────────────
-const others = (lang, current) => pages.filter(p => p.slug !== current).map(p => `<a class="chip" href="${p.slug}.html">${esc(lang === "en" ? p.shortEn : p.shortKo)}</a>`).join("");
+const others = (lang, current) => pages.filter(p => p.slug !== current).map(p => `<a class="chip" href="${lang === "en" ? `${p.slug}.html` : `../${p.koSlug}/`}">${esc(lang === "en" ? p.shortEn : p.shortKo)}</a>`).join("");
 
 function provinceKo(p) {
-  const P = "../", groups = byCounty(p.items), top = names(p.items, "nameKo");
+  const P = "../../", groups = byCounty(p.items), top = names(p.items, "nameKo");
   const title = p.items.length ? `${p.shortKo} 특산물 — ${top.slice(0, 3).join("·")} 지리적표시와 지역 브랜드 | 브랜드 아틀라스` : `${p.shortKo} 도시브랜드 — 슬로건·로고·캐릭터 | 브랜드 아틀라스`;
   const lead = [p.items.length ? `${p.ko}의 특산물 가운데 지리적표시로 등록된 ${p.items.length}개 품목을 ${groups.filter(([c]) => c).length > 1 ? "시·군별로 " : ""}정리했습니다.` : "",
     p.brand?.cityBrand ? `${p.items.length ? "" : `${p.ko}의 `}도시브랜드는 '${p.brand.cityBrand.text}'입니다.` : ""].filter(Boolean).join(" ") || `${p.ko}의 도시브랜드와 캐릭터를 정리했습니다.`;
@@ -126,9 +126,9 @@ function provinceKo(p) {
   const qa = faqKo(p);
   const products = groups.map(([county, list]) => `<section class="section" id="${countyAnchor(county)}"><h2>${county ? `${esc(short(county))} 특산물` : `${esc(p.shortKo)} 전역`}</h2><div class="gi-list">${list.map(productKo).join("")}</div></section>`).join("");
   const toc = groups.length > 1 ? `<nav class="chips toc-chips" aria-label="시·군 바로가기">${groups.map(([c, l]) => `<a class="chip" href="#${countyAnchor(c)}">${esc(c ? short(c) : "전역")} <small>${l.length}</small></a>`).join("")}</nav>` : "";
-  const body = `<div class="page-head"><div class="wrap">${breadcrumbs([{ name: "홈", href: "../index.html" }, { name: "지역 브랜드", href: "./" }, { name: p.shortKo }])}<h1>${esc(p.shortKo)} ${p.items.length ? "특산물과 지역 브랜드" : "도시브랜드"}</h1><p class="lead">${esc(lead)}</p>${toc}<p class="lang-link"><a href="../en/region/${p.slug}.html" hreflang="en" lang="en">Read in English</a></p></div></div><div class="wrap region">${brandBlockKo(p, P)}${cityIndex(p, "ko")}${products}${faqHtml("자주 묻는 질문", qa)}<section class="section"><h2>다른 지역</h2><nav class="chips" aria-label="다른 지역">${others("ko", p.slug)}</nav>${SOURCES.ko}</section></div>`;
-  const ld = collectionJsonLd({ name: `${p.shortKo} ${p.items.length ? "특산물과 지역 브랜드" : "도시브랜드"}`, description: desc, url: url("ko", p.slug), crumbs: [{ name: "홈", url: `${ORIGIN}/` }, { name: "지역 브랜드", url: url("ko") }, { name: p.shortKo, url: url("ko", p.slug) }], items: p.items.map(x => ({ name: x.nameKo, url: `${url("ko", p.slug)}#${x.id}` })) });
-  return page({ title, desc, canonical: url("ko", p.slug), bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, active: "region", alternates: alternates(p.slug) });
+  const body = `<div class="page-head"><div class="wrap">${breadcrumbs([{ name: "홈", href: "../../index.html" }, { name: "지역 브랜드", href: "../" }, { name: p.shortKo }])}<h1>${esc(p.shortKo)} ${p.items.length ? "특산물과 지역 브랜드" : "도시브랜드"}</h1><p class="lead">${esc(lead)}</p>${toc}<p class="lang-link"><a href="${P}en/region/${p.slug}.html" hreflang="en" lang="en">Read in English</a></p></div></div><div class="wrap region">${brandBlockKo(p, P)}${cityIndex(p, "ko")}${products}${faqHtml("자주 묻는 질문", qa)}<section class="section"><h2>다른 지역</h2><nav class="chips" aria-label="다른 지역">${others("ko", p.slug)}</nav>${SOURCES.ko}</section></div>`;
+  const ld = collectionJsonLd({ name: `${p.shortKo} ${p.items.length ? "특산물과 지역 브랜드" : "도시브랜드"}`, description: desc, url: url("ko", p), crumbs: [{ name: "홈", url: `${ORIGIN}/` }, { name: "지역 브랜드", url: url("ko") }, { name: p.shortKo, url: url("ko", p) }], items: p.items.map(x => ({ name: x.nameKo, url: `${url("ko", p)}#${x.id}` })) });
+  return page({ title, desc, canonical: url("ko", p), bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, active: "region", alternates: alternates(p) });
 }
 
 function provinceEn(p) {
@@ -139,15 +139,14 @@ function provinceEn(p) {
   const desc = p.items.length ? `${p.shortEn} local specialties: ${names(p.items, "nameEn", 4).join(", ")} and more. ${p.items.length} Korean geographical indication products, plus the ${p.shortEn} city brand.` : `${p.en} brand slogan, logo and mascot.`;
   const qa = faqEn(p);
   const products = groups.map(([county, list]) => `<section class="section" id="${county ? `c-${shortEn(list[0].countyEn).toLowerCase()}` : "c-province"}"><h2>${county && list[0].countyEn ? `What is ${esc(shortEn(list[0].countyEn))} known for?` : `${esc(p.shortEn)}-wide products`}</h2><div class="gi-list">${list.map(productEn).join("")}</div></section>`).join("");
-  const body = `<div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="${P}en/">Brand Atlas</a> <span>›</span> <a href="./">Korean regions</a> <span>›</span> <b>${esc(p.shortEn)}</b></nav><h1>${esc(p.shortEn)} ${p.items.length ? "famous food and local brands" : "city brand and mascot"}</h1><p class="lead">${esc(lead)}</p><p class="lang-link"><a href="${P}region/${p.slug}.html" hreflang="ko" lang="ko">한국어로 읽기</a></p></div></div><div class="wrap region">${brandBlockEn(p, P)}${cityIndex(p, "en")}${products}${faqHtml("Frequently asked questions", qa)}<section class="section"><h2>Other regions of Korea</h2><nav class="chips" aria-label="Other regions">${others("en", p.slug)}</nav>${SOURCES.en}</section></div>`;
-  const ld = collectionJsonLd({ name: `${p.shortEn} local specialties and city brand`, description: desc, url: url("en", p.slug), crumbs: [{ name: "Brand Atlas", url: `${ORIGIN}/en/` }, { name: "Korean regions", url: url("en") }, { name: p.shortEn, url: url("en", p.slug) }], items: p.items.map(x => ({ name: x.nameEn, url: `${url("en", p.slug)}#${x.id}` })) }).replace('"ko-KR"', '"en"').replace('"브랜드 아틀라스"', '"Brand Atlas"');
-  return page({ title, desc, canonical: url("en", p.slug), bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, lang: "en", alternates: alternates(p.slug), headerHtml: enHeader(P, url("ko", p.slug), "region"), footerHtml: enFooter(P) });
+  const body = `<div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="${P}en/">Brand Atlas</a> <span>›</span> <a href="./">Korean regions</a> <span>›</span> <b>${esc(p.shortEn)}</b></nav><h1>${esc(p.shortEn)} ${p.items.length ? "famous food and local brands" : "city brand and mascot"}</h1><p class="lead">${esc(lead)}</p><p class="lang-link"><a href="${P}지역/${p.koSlug}/" hreflang="ko" lang="ko">한국어로 읽기</a></p></div></div><div class="wrap region">${brandBlockEn(p, P)}${cityIndex(p, "en")}${products}${faqHtml("Frequently asked questions", qa)}<section class="section"><h2>Other regions of Korea</h2><nav class="chips" aria-label="Other regions">${others("en", p.slug)}</nav>${SOURCES.en}</section></div>`;
+  const ld = collectionJsonLd({ name: `${p.shortEn} local specialties and city brand`, description: desc, url: url("en", p), crumbs: [{ name: "Brand Atlas", url: `${ORIGIN}/en/` }, { name: "Korean regions", url: url("en") }, { name: p.shortEn, url: url("en", p) }], items: p.items.map(x => ({ name: x.nameEn, url: `${url("en", p)}#${x.id}` })) }).replace('"ko-KR"', '"en"').replace('"브랜드 아틀라스"', '"Brand Atlas"');
+  return page({ title, desc, canonical: url("en", p), bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, lang: "en", alternates: alternates(p), headerHtml: enHeader(P, url("ko", p), "region"), footerHtml: enFooter(P) });
 }
 
-// ─── 시·군 페이지(region/city/, en/region/city/) ────────────────────────
+// ─── 시·군 페이지(지역/광역/시군/, en/region/city/) ────────────────────────
 const cities = data.cities.filter(c => c.hasPage);
 const provinceOf = (c) => provinces.find(p => p.slug === c.province);
-const cityAlternates = (c) => [{ hreflang: "ko", href: url("ko", `city/${c.slug}`) }, { hreflang: "en", href: url("en", `city/${c.slug}`) }, { hreflang: "x-default", href: url("ko", `city/${c.slug}`) }];
 const cityLogo = (c, P, lang) => {
   if (!c.logo?.file || !fs.existsSync(path.join(ROOT, "images/region/city", c.logo.file))) return "";
   const alt = lang === "en" ? `${c.shortEn} ${c.logo.kind === "brand" ? "brand" : "symbol mark"} logo` : `${c.ko} ${c.logo.kind === "brand" ? "브랜드" : "심벌마크"} 로고`;
@@ -183,10 +182,10 @@ const specialtySection = (c, lang) => {
   return `<section class="section" id="specialties"><h2>${lang === "en" ? `${esc(c.shortEn)} local specialties` : `${esc(c.short)} 특산물`}</h2><ul class="spec">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="src">${lang === "en" ? "As listed on the official website of the local government." : "지자체 공식 누리집에 실린 특산물 목록입니다."} ${extLink(c.specialties.sourceUrl, lang === "en" ? "Source (Korean)" : "출처")}</p></section>`;
 };
 const siblings = (c) => provinceOf(c).cities.filter(x => x !== c);
-const cityChips = (list, lang, base = "") => list.map(x => `<a class="chip" href="${base}${x.slug}.html">${esc(lang === "en" ? x.shortEn : x.short)}</a>`).join("");
+const cityChips = (list, lang, href) => list.map(x => `<a class="chip" href="${href(x)}">${esc(lang === "en" ? x.shortEn : x.short)}</a>`).join("");
 
 function cityPage(c, lang) {
-  const en = lang === "en", P = en ? "../../../" : "../../", p = provinceOf(c);
+  const en = lang === "en", P = "../../../", p = provinceOf(c);
   const specs = specialtyNames(c, lang), gi = c.items, giNames = gi.map(x => en ? x.nameEn : x.nameKo);
   const featured = [...new Set([...giNames, ...specs])].slice(0, 5);
   const brand = brandName(c, lang), mascot = en ? c.en?.mascotName : c.mascot?.nameKo;
@@ -204,28 +203,28 @@ function cityPage(c, lang) {
   const logo = cityLogo(c, P, lang), rows = cityRows(c, lang);
   const brandSec = logo || rows.length ? `<section class="section" id="city-brand"><h2>${en ? `${esc(c.shortEn)} brand, logo and mascot` : `${esc(c.short)} 브랜드·로고·캐릭터`}</h2><div class="cb">${logo}${dl(rows)}</div></section>` : "";
   const giSec = gi.length ? `<section class="section" id="gi"><h2>${en ? `Geographical indication products of ${esc(c.shortEn)}` : `${esc(c.short)} 지리적표시 특산물`}</h2><div class="gi-list">${gi.map(en ? productEn : productKo).join("")}</div></section>` : "";
-  const more = siblings(c).length ? `<section class="section"><h2>${en ? `Other cities and counties in ${esc(p.shortEn)}` : `${esc(p.shortKo)}의 다른 시·군`}</h2><nav class="chips" aria-label="${en ? "Other cities" : "다른 시·군"}">${cityChips(siblings(c), lang)}</nav>${SOURCES[lang]}</section>` : `<section class="section">${SOURCES[lang]}</section>`;
-  const crumbs = `<nav class="crumbs" aria-label="${en ? "Breadcrumb" : "현재 위치"}"><a href="${en ? `${P}en/` : `${P}index.html`}">${en ? "Brand Atlas" : "홈"}</a> <span>›</span> <a href="../">${en ? "Korean regions" : "지역 브랜드"}</a> <span>›</span> <a href="../${p.slug}.html">${esc(en ? p.shortEn : p.shortKo)}</a> <span>›</span> <b>${esc(en ? c.shortEn : c.ko)}</b></nav>`;
-  const other = en ? `<a href="${P}region/city/${c.slug}.html" hreflang="ko" lang="ko">한국어로 읽기</a>` : `<a href="${P}en/region/city/${c.slug}.html" hreflang="en" lang="en">Read in English</a>`;
+  const more = siblings(c).length ? `<section class="section"><h2>${en ? `Other cities and counties in ${esc(p.shortEn)}` : `${esc(p.shortKo)}의 다른 시·군`}</h2><nav class="chips" aria-label="${en ? "Other cities" : "다른 시·군"}">${cityChips(siblings(c), lang, x => en ? `${x.slug}.html` : `../${x.koSlug}/`)}</nav>${SOURCES[lang]}</section>` : `<section class="section">${SOURCES[lang]}</section>`;
+  const crumbs = `<nav class="crumbs" aria-label="${en ? "Breadcrumb" : "현재 위치"}"><a href="${en ? `${P}en/` : `${P}index.html`}">${en ? "Brand Atlas" : "홈"}</a> <span>›</span> <a href="${en ? "../" : "../../"}">${en ? "Korean regions" : "지역 브랜드"}</a> <span>›</span> <a href="${en ? `../${p.slug}.html` : "../"}">${esc(en ? p.shortEn : p.shortKo)}</a> <span>›</span> <b>${esc(en ? c.shortEn : c.ko)}</b></nav>`;
+  const other = en ? `<a href="${P}지역/${p.koSlug}/${c.koSlug}/" hreflang="ko" lang="ko">한국어로 읽기</a>` : `<a href="${P}en/region/city/${c.slug}.html" hreflang="en" lang="en">Read in English</a>`;
   const h1 = en ? `${c.shortEn}: ${featured.length ? "local specialties and brand" : "brand, logo and mascot"}` : `${c.ko} ${featured.length ? "특산물과 브랜드" : "브랜드·로고"}`;
   const body = `<div class="page-head"><div class="wrap">${crumbs}<h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p><p class="lang-link">${other}</p></div></div><div class="wrap region">${brandSec}${giSec}${specialtySection(c, lang)}${faqHtml(en ? "Frequently asked questions" : "자주 묻는 질문", qa)}${more}</div>`;
-  const self = url(lang, `city/${c.slug}`);
-  let ld = collectionJsonLd({ name: h1, description: desc, url: self, crumbs: [{ name: en ? "Brand Atlas" : "홈", url: en ? `${ORIGIN}/en/` : `${ORIGIN}/` }, { name: en ? "Korean regions" : "지역 브랜드", url: url(lang) }, { name: en ? p.shortEn : p.shortKo, url: url(lang, p.slug) }, { name: en ? c.shortEn : c.ko, url: self }], items: gi.map(x => ({ name: en ? x.nameEn : x.nameKo, url: `${self}#${x.id}` })) });
+  const self = url(lang, p, c);
+  let ld = collectionJsonLd({ name: h1, description: desc, url: self, crumbs: [{ name: en ? "Brand Atlas" : "홈", url: en ? `${ORIGIN}/en/` : `${ORIGIN}/` }, { name: en ? "Korean regions" : "지역 브랜드", url: url(lang) }, { name: en ? p.shortEn : p.shortKo, url: url(lang, p) }, { name: en ? c.shortEn : c.ko, url: self }], items: gi.map(x => ({ name: en ? x.nameEn : x.nameKo, url: `${self}#${x.id}` })) });
   if (en) ld = ld.replace('"ko-KR"', '"en"').replace('"브랜드 아틀라스"', '"Brand Atlas"');
-  return page({ title, desc, canonical: self, bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, lang, active: "region", robots: c.indexable ? "index,follow" : "noindex,follow", alternates: cityAlternates(c), ...(en ? { headerHtml: enHeader(P, url("ko", `city/${c.slug}`), "region"), footerHtml: enFooter(P) } : {}) });
+  return page({ title, desc, canonical: self, bodyHtml: body, jsonLd: withFaq(ld, qa), extraHead: CSS(P), prefix: P, lang, active: "region", robots: c.indexable ? "index,follow" : "noindex,follow", alternates: alternates(p, c), ...(en ? { headerHtml: enHeader(P, url("ko", p, c), "region"), footerHtml: enFooter(P) } : {}) });
 }
 // 광역 페이지에서 시·군으로 가는 링크 블록.
-const cityIndex = (p, lang) => p.cities.length ? `<section class="section" id="cities"><h2>${lang === "en" ? `Cities and counties of ${esc(p.shortEn)}` : `${esc(p.shortKo)} 시·군별 특산물과 브랜드`}</h2><div class="rg-grid">${p.cities.map(c => `<a class="rg-card" href="city/${c.slug}.html"><b>${esc(lang === "en" ? c.shortEn : c.ko)}</b>${c.cityBrand ? `<span class="slogan">${esc(brandName(c, lang))}</span>` : ""}<span>${esc([...new Set([...c.items.map(x => lang === "en" ? x.nameEn : x.nameKo), ...specialtyNames(c, lang)])].slice(0, 3).join(", ") || (lang === "en" ? "Brand and symbols" : "브랜드·상징"))}</span></a>`).join("")}</div></section>` : "";
+const cityIndex = (p, lang) => p.cities.length ? `<section class="section" id="cities"><h2>${lang === "en" ? `Cities and counties of ${esc(p.shortEn)}` : `${esc(p.shortKo)} 시·군별 특산물과 브랜드`}</h2><div class="rg-grid">${p.cities.map(c => `<a class="rg-card" href="${lang === "en" ? `city/${c.slug}.html` : `${c.koSlug}/`}"><b>${esc(lang === "en" ? c.shortEn : c.ko)}</b>${c.cityBrand ? `<span class="slogan">${esc(brandName(c, lang))}</span>` : ""}<span>${esc([...new Set([...c.items.map(x => lang === "en" ? x.nameEn : x.nameKo), ...specialtyNames(c, lang)])].slice(0, 3).join(", ") || (lang === "en" ? "Brand and symbols" : "브랜드·상징"))}</span></a>`).join("")}</div></section>` : "";
 
 // ─── 허브 ──────────────────────────────────────────────────────────────
-const hrefOf = (x) => x.province === "nationwide" ? `#${x.id}` : `${x.province}.html#${x.id}`;
+const hrefOf = (x, lang) => x.province === "nationwide" ? `#${x.id}` : `${lang === "en" ? `${x.province}.html` : `${provinces.find(p => p.slug === x.province).koSlug}/`}#${x.id}`;
 
 function hub(lang) {
   const en = lang === "en", P = en ? "../../" : "../";
-  const cards = pages.map(p => `<a class="rg-card" href="${p.slug}.html"><b>${esc(en ? p.shortEn : p.shortKo)}</b>${p.brand?.cityBrand || p.brand?.slogan ? `<span class="slogan">${esc(p.brand.cityBrand?.text || (en && p.brand.en?.sloganGloss) || p.brand.slogan.text)}</span>` : ""}<span>${p.items.length ? esc(names(p.items, en ? "nameEn" : "nameKo", 3).join(", ")) : (en ? "City brand and mascot" : "도시브랜드·캐릭터")}</span>${p.items.length ? `<small>${en ? `${p.items.length} GI products` : `지리적표시 ${p.items.length}품목`}</small>` : ""}</a>`).join("");
+  const cards = pages.map(p => `<a class="rg-card" href="${en ? `${p.slug}.html` : `${p.koSlug}/`}"><b>${esc(en ? p.shortEn : p.shortKo)}</b>${p.brand?.cityBrand || p.brand?.slogan ? `<span class="slogan">${esc(p.brand.cityBrand?.text || (en && p.brand.en?.sloganGloss) || p.brand.slogan.text)}</span>` : ""}<span>${p.items.length ? esc(names(p.items, en ? "nameEn" : "nameKo", 3).join(", ")) : (en ? "City brand and mascot" : "도시브랜드·캐릭터")}</span>${p.items.length ? `<small>${en ? `${p.items.length} GI products` : `지리적표시 ${p.items.length}품목`}</small>` : ""}</a>`).join("");
   const regionName = (x) => x.province === "nationwide" ? (en ? "Nationwide" : "전국") : en ? (x.countyEn || provinces.find(p => p.slug === x.province).shortEn) : (x.county || provinces.find(p => p.slug === x.province).shortKo);
   const head = en ? ["Product", "Korean name", "Region", "Registered"] : ["품목", "영문명", "지역", "등록"];
-  const table = `<div class="table-scroll" role="region" tabindex="0" aria-label="${en ? "All geographical indication products" : "지리적표시 전체 목록"}"><table class="gi-table"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${items.map(x => `<tr><th scope="row"><a href="${hrefOf(x)}">${esc(en ? x.nameEn : x.nameKo)}</a></th><td lang="${en ? "ko" : "en"}">${esc(en ? x.nameKo : x.nameEn || "")}</td><td>${esc(regionName(x))}</td><td>${x.date.slice(0, 4)}</td></tr>`).join("")}</tbody></table></div>`;
+  const table = `<div class="table-scroll" role="region" tabindex="0" aria-label="${en ? "All geographical indication products" : "지리적표시 전체 목록"}"><table class="gi-table"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${items.map(x => `<tr><th scope="row"><a href="${hrefOf(x, lang)}">${esc(en ? x.nameEn : x.nameKo)}</a></th><td lang="${en ? "ko" : "en"}">${esc(en ? x.nameKo : x.nameEn || "")}</td><td>${esc(regionName(x))}</td><td>${x.date.slice(0, 4)}</td></tr>`).join("")}</tbody></table></div>`;
   const nation = nationwide.length ? `<section class="section" id="nationwide"><h2>${en ? "Nationwide and cross-boundary products" : "전국·광역 경계 품목"}</h2><div class="gi-list">${nationwide.map(en ? productEn : productKo).join("")}</div></section>` : "";
   const h1 = en ? "Korean local specialties and city brands" : "지역 특산물과 지자체 브랜드";
   const lead = en
@@ -235,18 +234,21 @@ function hub(lang) {
   const desc = en ? `A region-by-region guide to ${items.length} Korean geographical indication products (green tea, Hanwoo beef, pears, apples, gochujang, soju) and city brand slogans.`
     : `전국 지리적표시 ${items.length}품목의 지역·등록일·특징 목록과 광역 지자체 도시브랜드 슬로건·로고·캐릭터. 시·도별 특산물을 찾아보세요.`;
   const crumbs = en ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="${P}en/">Brand Atlas</a> <span>›</span> <b>Korean regions</b></nav>` : breadcrumbs([{ name: "홈", href: "../index.html" }, { name: "지역 브랜드" }]);
-  const other = en ? `<a href="${P}region/" hreflang="ko" lang="ko">한국어로 읽기</a>` : `<a href="../en/region/" hreflang="en" lang="en">Read in English</a>`;
-  const cityLinks = cities.length ? `<section class="section" id="cities"><h2>${en ? "Cities and counties" : "시·군 바로가기"}</h2>${pages.filter(p => p.cities.length).map(p => `<h3 class="rg-sub">${esc(en ? p.shortEn : p.shortKo)}</h3><nav class="chips" aria-label="${esc(en ? p.shortEn : p.shortKo)}">${cityChips(p.cities, lang, "city/")}</nav>`).join("")}</section>` : "";
+  const other = en ? `<a href="${P}지역/" hreflang="ko" lang="ko">한국어로 읽기</a>` : `<a href="../en/region/" hreflang="en" lang="en">Read in English</a>`;
+  const cityLinks = cities.length ? `<section class="section" id="cities"><h2>${en ? "Cities and counties" : "시·군 바로가기"}</h2>${pages.filter(p => p.cities.length).map(p => `<h3 class="rg-sub">${esc(en ? p.shortEn : p.shortKo)}</h3><nav class="chips" aria-label="${esc(en ? p.shortEn : p.shortKo)}">${cityChips(p.cities, lang, x => en ? `city/${x.slug}.html` : `${p.koSlug}/${x.koSlug}/`)}</nav>`).join("")}</section>` : "";
   const body = `<div class="page-head"><div class="wrap">${crumbs}<h1>${h1}</h1><p class="lead">${esc(lead)}</p><p class="lang-link">${other}</p></div></div><div class="wrap region"><section class="section"><h2>${en ? "Browse by region" : "지역별로 보기"}</h2><div class="rg-grid">${cards}</div></section>${cityLinks}<section class="section" id="all"><h2>${en ? "All geographical indication products" : "지리적표시 전체 목록"}</h2>${table}</section>${nation}<section class="section">${SOURCES[lang]}</section></div>`;
-  const ld = collectionJsonLd({ name: h1, description: desc, url: url(lang), crumbs: [{ name: en ? "Brand Atlas" : "홈", url: en ? `${ORIGIN}/en/` : `${ORIGIN}/` }, { name: en ? "Korean regions" : "지역 브랜드", url: url(lang) }], items: pages.map(p => ({ name: en ? p.en : p.ko, url: url(lang, p.slug) })) });
-  return page({ title, desc, canonical: url(lang), bodyHtml: body, jsonLd: en ? ld.replace('"ko-KR"', '"en"').replace('"브랜드 아틀라스"', '"Brand Atlas"') : ld, extraHead: CSS(P), prefix: P, lang, active: "region", alternates: alternates(""), ...(en ? { headerHtml: enHeader(P, url("ko"), "region"), footerHtml: enFooter(P) } : {}) });
+  const ld = collectionJsonLd({ name: h1, description: desc, url: url(lang), crumbs: [{ name: en ? "Brand Atlas" : "홈", url: en ? `${ORIGIN}/en/` : `${ORIGIN}/` }, { name: en ? "Korean regions" : "지역 브랜드", url: url(lang) }], items: pages.map(p => ({ name: en ? p.en : p.ko, url: url(lang, p) })) });
+  return page({ title, desc, canonical: url(lang), bodyHtml: body, jsonLd: en ? ld.replace('"ko-KR"', '"en"').replace('"브랜드 아틀라스"', '"Brand Atlas"') : ld, extraHead: CSS(P), prefix: P, lang, active: "region", alternates: alternates(), ...(en ? { headerHtml: enHeader(P, url("ko"), "region"), footerHtml: enFooter(P) } : {}) });
 }
 
 let changed = 0;
-const outputs = [["region", "index.html", hub("ko")], ["en/region", "index.html", hub("en")],
-  ...pages.flatMap(p => [["region", `${p.slug}.html`, provinceKo(p)], ["en/region", `${p.slug}.html`, provinceEn(p)]]),
-  ...cities.flatMap(c => [["region/city", `${c.slug}.html`, cityPage(c, "ko")], ["en/region/city", `${c.slug}.html`, cityPage(c, "en")]])];
+const outputs = [["지역", "index.html", hub("ko")], ["en/region", "index.html", hub("en")],
+  ...pages.flatMap(p => [[`지역/${p.koSlug}`, "index.html", provinceKo(p)], ["en/region", `${p.slug}.html`, provinceEn(p)]]),
+  ...cities.flatMap(c => [[`지역/${provinceOf(c).koSlug}/${c.koSlug}`, "index.html", cityPage(c, "ko")], ["en/region/city", `${c.slug}.html`, cityPage(c, "en")]])];
 for (const [dir, file, html] of outputs) if (writeIfChanged(path.join(ROOT, dir, file), html)) changed++;
-for (const dir of ["region", "en/region", "region/city", "en/region/city"]) if (fs.existsSync(path.join(ROOT, dir))) for (const f of fs.readdirSync(path.join(ROOT, dir)))
-  if (f.endsWith(".html") && !outputs.some(([d, file]) => d === dir && file === f)) fs.rmSync(path.join(ROOT, dir, f));
+// 이번에 만들지 않은 지역 페이지는 지운다. region/ 은 한글 주소로 옮기기 전의 산출물이다(301은 nginx map).
+const kept = new Set(outputs.map(([d, file]) => `${d}/${file}`));
+for (const dir of ["지역", "en/region"]) if (fs.existsSync(path.join(ROOT, dir))) for (const f of fs.readdirSync(path.join(ROOT, dir), { recursive: true }))
+  if (f.endsWith(".html") && !kept.has(`${dir}/${f}`)) fs.rmSync(path.join(ROOT, dir, f));
+fs.rmSync(path.join(ROOT, "region"), { recursive: true, force: true });
 console.log(`region: 품목 ${items.length}, 페이지 ${outputs.length}, 갱신 ${changed}, 갱신일 ${updated}`);

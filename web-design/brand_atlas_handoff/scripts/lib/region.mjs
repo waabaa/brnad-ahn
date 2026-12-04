@@ -20,7 +20,11 @@ export const PROVINCES = [
   ["gyeongbuk", "경상북도", "경북", "North Gyeongsang Province", "Gyeongbuk"],
   ["gyeongnam", "경상남도", "경남", "South Gyeongsang Province", "Gyeongnam"],
   ["jeju", "제주특별자치도", "제주", "Jeju", "Jeju"],
-].map(([slug, ko, shortKo, en, shortEn]) => ({ slug, ko, shortKo, en, shortEn }));
+].map(([slug, ko, shortKo, en, shortEn]) => ({ slug, ko, shortKo, en, shortEn, koSlug: shortKo.replace("·", "") }));
+
+// 국문 주소는 한글(/지역/경남/거창/), 영문은 /en/region/…(2026-12-04 사용자 지시 — 지자체 지면은 국내 독자가 우선).
+export const koPath = (p, c) => `/지역/${p ? `${p.koSlug}/${c ? `${c.koSlug}/` : ""}` : ""}`;
+export const enPath = (p, c) => `/en/region/${c ? `city/${c.slug}.html` : p ? `${p.slug}.html` : ""}`;
 
 const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { if (e.code === "ENOENT") return fallback; throw e; } };
 
@@ -48,6 +52,8 @@ export function loadRegion(root) {
     const short = c.ko.length > 2 ? c.ko.replace(/[시군]$/, "") : c.ko;
     return { ...c, short, shortEn: c.nameEn.replace(/ (County|City)$/, ""), items: own, facts, hasPage: own.length > 0 || facts >= 2, indexable: own.length > 0 || facts >= 3 };
   }).sort((a, b) => a.ko.localeCompare(b.ko, "ko"));
+  // 같은 광역 안에서 줄인 이름이 겹치면 '시·군'을 붙인 이름을 쓴다.
+  for (const c of cities) c.koSlug = cities.filter(x => x.province === c.province && x.short === c.short).length > 1 ? c.ko : c.short;
   for (const p of provinces) {
     p.cities = cities.filter(c => c.province === p.slug && c.hasPage);
     p.hasPage = p.hasPage || p.cities.length > 0;
@@ -59,8 +65,8 @@ export function loadRegion(root) {
 export function regionUrls(root) {
   const data = loadRegion(root);
   if (!data) return { ko: [], en: [] };
-  const pages = ["", ...data.provinces.filter(p => p.hasPage).map(p => `${p.slug}.html`)];
-  pages.push(...data.cities.filter(c => c.hasPage && c.indexable).map(c => `city/${c.slug}.html`));
-  const list = (base) => pages.filter(f => fs.existsSync(path.join(root, base, f || "index.html"))).map(f => [`/${base}${f}`, data.updated]);
-  return { ko: list("region/"), en: list("en/region/") };
+  const pages = [[], ...data.provinces.filter(p => p.hasPage).map(p => [p])];
+  pages.push(...data.cities.filter(c => c.hasPage && c.indexable).map(c => [data.provinces.find(p => p.slug === c.province), c]));
+  const list = (toPath) => pages.map(([p, c]) => toPath(p, c)).filter(u => fs.existsSync(path.join(root, u, u.endsWith("/") ? "index.html" : ""))).map(u => [encodeURI(u), data.updated]);
+  return { ko: list(koPath), en: list(enPath) };
 }
